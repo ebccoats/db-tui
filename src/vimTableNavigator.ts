@@ -21,6 +21,11 @@ export function useTableNavigation(
   const activePositionRef = useRef(activePosition)
   activePositionRef.current = activePosition
   useEffect(() => {
+  if (!isTableReady) {
+    setActivePosition({ row: 0, col: 0 })
+  }
+}, [isTableReady])
+  useEffect(() => {
     const table = tableRef.current
     const tableBody = table?.tBodies[0]
     if (!table || !tableBody || !isTableReady ) {
