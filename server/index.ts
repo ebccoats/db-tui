@@ -1,6 +1,8 @@
 import { config } from './config'
 import http from 'node:http'
-import { listTables, getTable } from './db.js'
+import { listTables, getTable, updateCell } from './db'
+import { readJsonBody } from './serverUtils'
+import type { CellValue } from '../src/types'
 
 const port = config.server.port 
 const server = http.createServer(async (request, response) => {
@@ -8,6 +10,53 @@ const server = http.createServer(async (request, response) => {
   const pathname = url.pathname
   const connectionId = url.searchParams.get('connection') ?? undefined
   try {
+    if (request.method === 'PATCH' && pathname.startsWith('/api/tables/')) {
+      const tableName = pathname.slice('/api/tables/'.length)
+
+      if (!tableName) {
+        response.writeHead(400, { 'Content-Type' : 'application/json'})
+        response.end(JSON.stringify({ error: 'Table name required '}))
+        return
+      }
+
+      try {
+        const body = (await readJsonBody(request)) as {
+          primaryKey?: Record<string, CellValue>
+          column?: string
+          value?: CellValue
+        }
+
+        if (!body.primaryKey || !body.column || !('value' in body)) {
+          response.writeHead(400, { 'Content-Type' : 'application/json'})
+          response.end(JSON.stringify({ error: 'primaryKey, column, and value required'}))
+          return
+        }
+        
+        await updateCell(tableName, connectionId, {
+          primaryKey: body.primaryKey,
+          column: body.column,
+          value: body.value,
+        })
+
+        response.writeHead(200, { 'Content-Type': 'application/json'})
+        response.end(JSON.stringify({ ok: true}))
+        return
+      } catch (error) {
+        if (error instanceof Error && (
+          error.message.startsWith('Invalid table name') ||
+          error.message.startsWith('Unknown column') ||
+          error.message.startsWith('Cannot update') ||
+          error.message.startsWith('Missing primary key') ||
+          error.message === 'Row not found' 
+        )) {
+          response.writeHead(400, { 'Content-Type': 'application/json'})
+          response.end(JSON.stringify({error: error.message}))
+          return
+        }
+        throw error
+      }
+    }
+
     if (request.method === 'GET' && pathname === '/api/tables') {
       const tables = await listTables(connectionId)
       response.writeHead(200, { 'Content-Type': 'application/json' })

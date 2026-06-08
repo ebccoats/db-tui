@@ -1,9 +1,15 @@
 import { getConnection } from './config'
-import { Row, ColumnMeta, TableResult } from '../src/types'
+import { Row, ColumnMeta, TableResult, CellValue } from '../src/types'
 import { mapColumnKind, quoteIdent } from './serverUtils'
 import pg from 'pg'
 const { Pool } = pg
 const pools = new Map<string, pg.Pool>()
+
+type UpdateCellInput = {
+  primaryKey: Record<string, CellValue>
+  column: string
+  value: CellValue
+}
 
 function getPool(connectionId?: string): pg.Pool {
   const { id, url } = getConnection(connectionId)
@@ -19,6 +25,59 @@ function assertSafeIdentifier(name: string): void {
     if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(name)) {
       throw new Error(`Invalid table name: ${name}`)
     }
+}
+
+export async function updateCell(
+  tableName: string,
+  connectionId: string | undefined,
+  input: UpdateCellInput,
+): Promise<void> {
+  assertSafeIdentifier(tableName)
+  assertSafeIdentifier(input.column)
+
+  const pkColumns = await getPrimaryKey(tableName, connectionId)
+  if (pkColumns.length === 0) {
+    throw new Error('Table has no primary key')
+  }
+
+  for (const col of pkColumns) {
+    assertSafeIdentifier(col)
+    if (!(col in input.primaryKey)) {
+      throw new Error(`Missing primary key column: ${col}`)
+    }
+  }
+
+  if (pkColumns.includes(input.column)) {
+    throw new Error(`Cannot update primary key column`)
+  }
+
+  const columns = await getColumns(tableName, connectionId)
+  const columnMeta = columns.find((c) => c.name === input.column)
+  if (!columnMeta) {
+    throw new Error(`Unknown column: ${input.column}`)
+  }
+
+  const setClause = `${quoteIdent(input.column)} = $1`
+  const whereParts = pkColumns.map(
+    (col, i) => `${quoteIdent(col)} = $${i + 2}`,
+  )
+  const values = [
+    input.value,
+    ...pkColumns.map((col) => input.primaryKey[col]),
+  ]
+
+  const sql = `
+    UPDATE ${quoteIdent(tableName)}
+    SET ${setClause}
+    WHERE ${whereParts.join(' AND ')}
+    `
+  
+  const pool = getPool(connectionId)
+  const result = await pool.query(sql, values)
+
+  if (result.rowCount === 0) {
+    throw new Error('Row not found')
+  }
 }
 
 export async function listTables(connectionId?: string): Promise<string[]> {

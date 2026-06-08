@@ -13,6 +13,12 @@ export const tableNormalKeymap: KeyMap = {
     ...bind(['l', 'ArrowRight'], {type: 'move', row: 0, col: 1 }),
     '0': { type: 'line-start' },
     '$': { type: 'line-end' },
+    'A': { type: 'insert-mode-end'},
+    'I': { type: 'insert-mode-start'},
+}
+
+export const tableInsertKeymap: KeyMap = {
+    'Escape': { type: 'normal-mode'},
 }
 
 export function resolveAction(key:string, map:KeyMap): VimAction | undefined {

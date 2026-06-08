@@ -4,3 +4,4 @@ export type VimAction =
     | { type: 'line-end' }
     | { type: 'insert-mode-start' }
     | { type: 'insert-mode-end' }
+    | { type: 'normal-mode' }
