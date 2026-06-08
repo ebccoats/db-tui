@@ -1,0 +1,19 @@
+@layer base, utils, components;
+@import '@webtui/css';
+
+@layer components {
+  table tr th,
+  table tr td {
+    padding-right: calc(1ch + 2ch); 
+    padding-left: calc(1ch + 1ch);
+  }
+  table tr th:first-of-type,
+  table tr td:first-of-type {
+    padding-right: calc(1ch + 1ch); 
+    padding-left: calc(1ch + 1ch);
+  }
+
+  table td[data-active="true"] {
+    background: var(--background2);
+  }
+}

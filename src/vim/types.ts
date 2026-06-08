@@ -1,0 +1,6 @@
+export type VimAction = 
+    | { type: 'move'; row: number; col: number }
+    | { type: 'line-start' }
+    | { type: 'line-end' }
+    | { type: 'insert-mode-start' }
+    | { type: 'insert-mode-end' }
