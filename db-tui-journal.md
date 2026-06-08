@@ -28,3 +28,14 @@ Steps I wrote out:
 ## How I will be using AI
 
 Figuring out the puzzle of how to do this is how you learn, so I don't want to vibecode this thing. I will be using Cursor in "ask" mode to give me step by step instructions and explain things to me, but I want the code to be readable and maintainable which means I want to write it myself.
+
+## Day 2
+
+Ok so at the end of yesterday things broke a little and I got frustrated. I had Cursor write up a next steps doc, and I'm following the steps this morning although I don't really understand exactly what they're doing. 
+
+Yesterday I went in with good intentions, of doing things myself and only asking Cursor for help when I got stuck, but it is annoying to type things over and over so I had it give me examples and I copied the code over manually by typing into VScode. Hopefully I will learn how this stuff works this way. 
+
+### Things I am not sure about/questions I have:
+
+- I am not sure if I structured the vim keymapping and navigation in a smart way to accommodate normal/insert/visual mode eventually. 
+- I don't think I structured the database connection to work with any database structure. 

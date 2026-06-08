@@ -12,6 +12,7 @@ type CellPosition = {
 
 export function useTableNavigation(
   tableRef: React.RefObject<HTMLTableElement | null>,
+  isTableReady: boolean | false,
 ) {
   const [activePosition, setActivePosition] = useState<CellPosition>({
     row: 0,
@@ -22,7 +23,7 @@ export function useTableNavigation(
   useEffect(() => {
     const table = tableRef.current
     const tableBody = table?.tBodies[0]
-    if (!table || !tableBody) {
+    if (!table || !tableBody || !isTableReady ) {
       return
     }
     function move(rowDelta: number, columnDelta: number) {
@@ -82,7 +83,7 @@ export function useTableNavigation(
       table.focus()
     })
     return removeKeymapListener
-  }, [tableRef])
+  }, [tableRef, isTableReady])
   return {
     active: {
       row: activePosition.row,

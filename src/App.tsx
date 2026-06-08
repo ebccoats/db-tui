@@ -10,11 +10,12 @@ function renderCellValue(value: Row[keyof Row]) {
   return String(value)
 }
 export default function App() {
-  const tableRef = useRef<HTMLTableElement>(null)
-  const { active } = useTableNavigation(tableRef)
+  const tableRef = useRef<HTMLTableElement>(null) 
   const [rows, setRows] = useState<Row[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const isTableReady = !loading && !error && rows.length > 0;
+  const { active } = useTableNavigation(tableRef, isTableReady)
   useEffect(() => {
     fetch('/api/rows')
       .then((response) => {
