@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
-import { attachKeymap } from './vim/attachKeymap'
-import { tableNormalKeymap, tableInsertKeymap } from './vim/keymap'
-import type { VimAction } from './vim/types'
+import { attachKeymap } from '../vim/attachKeymap'
+import { tableNormalKeymap, tableInsertKeymap } from '../vim/keymap'
+import type { VimAction } from '../vim/types'
 
 
 type CellPosition = {

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-webtui-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Optional: Link your external CSS file -->
+    <link rel="stylesheet" href="../node_modules/@webtui/css/dist/full.css">
+    <style>
+        :root {
+            overscroll-behavior: none;
+            /* pointer-events: none; */
+        }
+        div .fill {
+            height: 100%;
+        }
+        .container {
+            display:flex;
+            flex-direction: column;
+            align-items: stretch;
+            /* background-color: white; */
+            height: 100vh;
+        }
+
+        .top {
+            flex-direction: row;
+            justify-content: space-between;
+            /* background-color: blue; */
+            width: 100%;
+            height: 2lh;
+        }
+
+        .main {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            /* background-color: olive; */
+            height: 100%;
+        }
+        
+        .browser-controls-stripe {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            /* background-color: orange; */
+            height: 10lh;
+        }
+        
+        .browser {
+            flex-direction: column;
+            /* background-color: salmon; */
+            width: 30ch;
+            height: 10lh;
+            overflow-y: auto;
+        }
+
+        .controls {
+            flex-direction: row;
+            /* background-color: yellowgreen; */
+            width: 60ch;
+            height: 100%;
+        }
+
+        .data {
+            height: 100%;
+            width: 100%;
+            /* background-color: honeydew; */
+
+        }
+        
+        /* this makes "spans" able to overlay on boxes */
+        span {
+            background-color: var(--background0);
+            padding: 0 1ch;
+            }
+
+        .header { 
+            display: flex;
+            justify-content: space-between; 
+        }
+
+        .badgeable-entry {
+            display: flex;
+            justify-content: space-between;
+            width: 25%;
+        }
+        .navbar {
+
+        }
+        .statusbar {
+            display: flex;
+            justify-content: space-between;
+            width: 30ch;
+            position: sticky;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="main">
+            <div class="browser-controls-stripe">
+                <div class="browser">
+                    <div box-="round" shear-="top" class="fill">
+                        <div class="header"><span>DBs & Tables</span></div>
+                        <details is-="accordion">
+                            <summary>nested tree</summary>
+                            <definition>
+                        
+                                <ul marker-="open tree">
+                                    <li>Nested list</li>
+                                    <li>more nesting</li>
+                                    <li><details is-="accordion">
+                                            <summary>and more</summary>
+                                            <definition>
+                                                <ul>
+                                                    <li>stuff</li>
+                                                    <li>stuff 2</li>
+                                                    <li>stuff 3</li>
+                                                </ul>
+                                            </definition>
+
+                                        </details>
+                                    </li>
+                                </ul>
+                            
+                        </definition>
+                    </details>
+            </div>
+        
+                </div>
+                <div class="controls">
+                    <div box-="round" shear-="top" class="fill">
+                        <div class="header"><span>Controls</span></div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="top">
+                <div is-="separator"></div>
+            INFO BAR (like INSERT MODE etc)
+
+        </div>
+            <div class="data">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Country</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>John</td>
+                            <td>25</td>
+                            <td>USA</td>
+                        </tr>
+                        <tr>
+                            <td>Jane</td>
+                            <td>30</td>
+                            <td>Canada</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Joe</td>
+                            <td>27.8</td>
+                            <td>Lithuania for some unexplainable reason</td>
+                        </tr>
+                    </tfoot>
+                    </table>
+
+            </div>
+            
+        </div>
+
+    </div>
+     
+        
+
+
+</body>
+</html>

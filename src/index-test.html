@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-webtui-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Optional: Link your external CSS file -->
+    <link rel="stylesheet" href="../node_modules/@webtui/css/dist/full.css">
+    <style>
+        body {
+            display: flex;
+          flex-direction: column;
+        }
+        /* this makes "spans" able to overlay on boxes */
+        span .overlay {
+            background-color: var(--background0);
+            padding: 0 1ch;
+            }
+
+        .header { 
+            display: flex;
+            justify-content: space-between; 
+        }
+
+        .badgeable-entry {
+            display: flex;
+            justify-content: space-between;
+            width: 25%;
+        }
+    </style>
+</head>
+<body>
+    <div box-="round" shear-="top">
+        <div class="header">
+            <span>Left</span>
+            <span>Right</span>
+        </div>
+
+    </div>
+    <div box-="round">
+    </div>
+    <div>
+        <ul>
+            <li>Unordered list
+                <ul marker-="open tree">
+                    <li>Nested list</li>
+                    <li>more nesting</li>
+                    <li>and more</li>
+                </ul>
+            </li>
+            
+            <li>List item 2</li>
+        </ul>
+
+  <!--- this is a good one for the sidebar...--> 
+                <details is-="accordion">
+                    <summary>nested tree</summary>
+                    <definition>
+                   
+                        <ul marker-="open tree">
+                            <li>Nested list</li>
+                            <li>more nesting</li>
+                            <li><details is-="accordion">
+                                    <summary>and more</summary>
+                                    <definition>
+                                        <ul>
+                                            <li>stuff</li>
+                                            <li>stuff 2</li>
+                                            <li>stuff 3</li>
+                                        </ul>
+                                    </definition>
+
+                                </details>
+                            </li>
+                        </ul>
+                     
+                </definition>
+                </details>
+  
+        
+       <details is-="accordion">
+        <summary>Details/summary hacky list accordion</summary>
+        <definition>Nesting details with details/summary/definition as accordion-able lists</definition>
+       </details> 
+
+       <details is-="popover">
+        <summary>Popover details/summary</summary>
+        <span class="overlay">check it outtt</span>
+       </details>
+
+    </div>
+    <span is-="badge">badge</span> is used for info on an item like this: 
+    <div box-="round" class="badgeable-entry">
+        <p>list item</p>
+        <span is-="badge">info</span>
+    </div>
+    <button box-="double">A Button</button>
+    <input type="checkbox"><label>Checkbox</label>
+
+    <dialog id="thing" popover>
+        <div box-="square" id="content">
+            <p>Here's a dialog popup box</p>
+            <button>OK</button>
+        </div>
+    </dialog>
+    <button popovertarget="thing">Dialog Box</button>
+
+    <dialog id="thing2" container-="fill" popover>
+        <div box-="square" id="content">
+            <p>Here's a dialog popup box</p>
+            <button>OK</button>
+        </div>
+    </dialog>
+    <button popovertarget="thing2">Dialog Box</button>
+    <br>
+    <input placeholder="an input box">
+    <div contenteditable box-="round">
+        content editable div
+    </div>
+    <br>
+    <pre>This is preformatted text</pre>
+    <br>
+    <div is-="progress" style="--progress-value:20;">20% (text for accessibility)</div>
+
+    <h1>Something else</h1>
+    <label>
+        <input type="radio" name="radio-options" value="option1">
+        Option 1
+        <input type="radio" name="radio-options" value="option2">
+        Option 2
+    </label>
+    <br>
+    <p>separator line needs some flex box stuff to make it work, but check out the cap bisect thing at <a href="https://webtui.ironclad.sh/components/separator/">the documentation</a></p>
+    <input type="range" min="0" max="100" value="50" /> A range slider
+    <br>
+    <span is-="spinner" class="spinner"></span> and some text
+
+    
+
+    <!-- Your visible content goes here -->
+
+    <!-- Optional: Link your external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -39,3 +39,23 @@ Yesterday I went in with good intentions, of doing things myself and only asking
 
 - I am not sure if I structured the vim keymapping and navigation in a smart way to accommodate normal/insert/visual mode eventually. 
 - I don't think I structured the database connection to work with any database structure. 
+    - I figured it out!
+
+## Day 3
+
+Today I mostly just worked on playing with the CSS and HTML dummy layout using WEBTUI. Had a call with Tom and showed him the progress, he said this could be a portfolio piece in itself which is also true! Some suggestions he had: 
+
+- Keep a running notes doc (like this one) and note down every time I have a critique about how Cursor is approaching something
+- Also critique/note down when I ask Cursor a question and it doesn't seem to be giving helpful answers (like when I ask it about approaches to breaking out the vim keybindings and it seemed like it was justifying X or Y approach instead of explaining which one is a better design)
+
+One thing that I realized today when I was playing around with the WEBTUI stuff was that trying to lay it out like I would lay out a regular site in CSS (boxes in boxes) doesn't really make sense if I am trying not to use the mouse. 
+
+So I think the interface I want is the spreadsheet taking up most of the browser window. There will be some things across the top, kind of like options... they will be bound to :keypress whatever that is for the setting.
+
+Maybe the db table selector will be based on netrw. So controls:
+- select/expand: Enter
+- back out: -
+- details (editable settings for db connection, table preview for tables): p
+- favorite a table: f (this will put an ascii smiley )
+
+Gemini will make a javascript unicode tree-maker when I want it to. (tomorrow)

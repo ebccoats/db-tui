@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from 'react'
 import type { CellValue, ConnectionSummary, TableResult, ColumnMeta } from './types'
-import { useTableNavigation } from './vimTableNavigator'
+import { useTableNavigation } from './hooks/vimTableNavigator'
 import { getRowKey, getPrimaryKeyValues } from './rowUtils'
 
 type Screen = 'connections' | 'tables' | 'data'
