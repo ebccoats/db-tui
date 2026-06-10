@@ -71,11 +71,58 @@ TODO today:
 - ctrl-f pagedown, ctrl-b pageup in whatever field is active (table, settings panel)
 - j/k up and down an element on the current depth, l/h up/down depth
 - :wq save settings in an open panel & close panel
-- 
 
+Just spent too long ASCII-painting the splash page for when the app loads: 
+```
+                 ______________
+               /                \       ______                                  
+              |    i know sql    |    //|    | \_____                           
+               \_______ ________/     @@|    |       ~-------------,            
+         _______       /            |@@@|    |                 _   |_           
+       /@@@@/@@@,____ __            |@@@|    |   __ _ _ _ _  _| |__| |__ _  _   
+      /@@@@/<{_,\@@@@_  ;           |@@@|    |  / _` | '_| || | '_ \ '_ \ || |  
+   /@-- @@@@@/@@@@@@@@\/            |@@@|    |  \__, |_|  \_,_|_.__/_.__/\_, |  
+   _/ ~  @@((@{ \_____/             |@@@|    |  |___/               |    |__/   
+  |         @\(____n-===            |@@@|    |          _ __  __ ___|__ _____   
+   ~ /        ------- )))           |@@@|    |         | '_ \/ _` \ V  V (_-<   
+     /   @@@@   \      ~            |@@@|    |         | .__/\__,_|\_/\_//__/   
+    /    @@@@@ \ ~\       ____        @@|    |         |_| ________|            
+   //   /  @@@@@@@@\   /@@@@@`@\      \\|    |------------~                     
+    /      @@@@@@@\@~/@@@ ,---~`@@@|    ~~~~~~                                  
+   /         @@@@@/ @@@  /    -----------------------------------------------   
+   //        @@@@@@@@   /                                                       
+  /              @@@   /          A DATABASE EDITOR FOR                           
+  //                  /               
+  /         \`       /                SEMI TECHNICAL NON-TECHNICAL PEOPLE   
+ /           \\  `~-~\       
+```
+I used this web tool to do it https://www.asciiart.eu/ascii-draw-studio/app
+
+OK so what I did was I updated the layout.html file (copied it over into devlog folder) and then did this prompt for cursor: 
+
+```
+ok look at layout.html . The description of what should happen is in it. I want vim-like keyboard navigation (the menu buttons can be triggered with the keystrokes listed, like \h to trigger the help button). 
+
+Can you break down how I should approach doing all this stuff? Make a list of features and then give me an order of how I can approach this? 
+
+I would like to get one panel at a time working, but I also would like to make the panels components (is component the right word? reuseable for react). 
+```
 
 # Running list
 Some commands I want for the table interaction eventually: 
 
 - toggle fold, to fold/hide column: za
 - move column earlier or later in layout: :m +1 / :m -1 
+
+# Notes on the story of the devlog/for editing
+
+- The first time I built something like this was before vibe coding
+- the goal is to be able to interact with content stored in databases without intermediate steps (export to csv from SQL, load up in Google Sheets, edit, export back out to csv, import csv via SQL, update table according to table based on csv)
+- The goal is to do an interface that is opinionated about:
+    - using keyboard, not mouse (mouse slows you down)
+    - making it easy to make many small edits very quickly (meaning that iteration is easier); this means concentrating relevant information on the screen.
+        - dadbod for vim makes you update via SQL query
+    - allowing the user to decide what information is relevant/irrelevant to them (hiding columns, filtering, marking & filtering)
+    - prefer sharp knives over guardrails (but keep the sharp knives in a drawer): make user-written SQL queries possible, but not necessary
+
+- The process of building the Shopify one: exhausting the abilities of existing tools (Logseq (hierarchal information but strained to show large info), Google Sheets (easier to edit, but a pain in the ass to pull from different docs))

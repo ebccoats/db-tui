@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-webtui-theme="catppuccin-frappe">
 <head>
+    <title>DB TUI</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
@@ -29,15 +30,23 @@
             /* background-color: blue; */
             /* width: 100%; */
             height: 3lh;
+            position: sticky;
+            top: 0;
         }
-
-        
 
         .main {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             /* background-color: olive; */
+            height: 100%;
+        }
+
+        .splash-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
             height: 100%;
         }
         
@@ -105,14 +114,43 @@
                 <button popovertarget="view-select" size-="small">\v view</button>
                 <button popovertarget="query-select" size-="small">\e edit query</button>
                 <button popovertarget="save-select" size-="small">\o open query</button>
-                <button popovertarget="buffer-select" size-="small">\y clipboard</button>
-                Why won't this text align right?
+                <button popovertarget="register-select" size-="small">\y clipboard</button>
+                <button popovertarget="help-select" size-="small">\h help</button>
             </div>  
         </div>
         <div class="main">
-           
+            <div class="splash-container">
+                <!-- when the data in a table is loaded, the splash screen is hidden. -->
+                <div class="splashscreen">
+                    <pre>
+                 ______________
+               /                \       ______                                  
+              |    i know sql    |    //|    | \_____                           
+               \_______ ________/     @@|    |       ~-------------,            
+         _______       /            |@@@|    |                 _   |_           
+       /@@@@/@@@,____ __            |@@@|    |   __ _ _ _ _  _| |__| |__ _  _   
+      /@@@@/<{_,\@@@@_  ;           |@@@|    |  / _` | '_| || | '_ \ '_ \ || |  
+   /@-- @@@@@/@@@@@@@@\/            |@@@|    |  \__, |_|  \_,_|_.__/_.__/\_, |  
+   _/ ~  @@((@{ \_____/             |@@@|    |  |___/               |    |__/   
+  |         @\(____n-===            |@@@|    |          _ __  __ ___|__ _____   
+   ~ /        ------- )))           |@@@|    |         | '_ \/ _` \ V  V (_-<   
+     /   @@@@   \      ~            |@@@|    |         | .__/\__,_|\_/\_//__/   
+    /    @@@@@ \ ~\       ____        @@|    |         |_| ________|            
+   //   /  @@@@@@@@\   /@@@@@`@\      \\|    |------------~                     
+    /      @@@@@@@\@~/@@@ ,---~`@@@|    ~~~~~~                                  
+   /         @@@@@/ @@@  /    -----------------------------------------------   
+   //        @@@@@@@@   /                                                       
+  /              @@@   /          A DATABASE EDITOR FOR                           
+  //                  /               
+  /         \`       /                SEMI TECHNICAL NON-TECHNICAL PEOPLE   
+ /           \\  `~-~\       
+                    </pre>
+
+                </div>
+            </div>
             
-            <div class="data">
+            <div class="data" hidden>
+                When a table is loaded, the data goes in a table here.
                 <table>
                     <thead>
                         <tr>
@@ -151,43 +189,58 @@
        <dialog id="database-select" container-="fill" popover>
                     <div box-="square" id="content" class="panel" shear-="top">
                         <div class="header"><span>Database Connection</span><span>ESC</span></div>
-                        <p>Database panel popup</p>
-                        <button>OK</button>
+                        <p>Database panel popup. Inside this screen, the user will be able to select which database they want to connect to (the options come from the settings.yaml file). When they select a database and click OK (or hit enter), the connection will be made and the table-select dialog will pop up.</p>
+                        <button>Connect</button>
                     </div>
                 </dialog> 
+
         <dialog id="table-select" container-="fill" popover>
                     <div box-="square" id="content" class="panel" shear-="top">
                         <div class="header"><span>Tables in [DB]</span><span>ESC</span></div>
-                        <p>table panel popup</p>
-                        <button>OK</button>
+                        <p>table panel popup. There should be a label of which database this is in a header (so that it's colored cool in the webtui catpuccin theme) and there should be a search bar that for now just matches against the table name. There is a scrollable panel of all the tables in the database (except the default tables). When the user clicks on a table, there is a preview with the first 2 rows of the table (column headers and row 1). There is also a preview where all the column headers are listed like badges, alphabetically. When the user selects a table and clicks OK (or hits enter), the view-select dialog will pop up.</p>
+                        <button>Select Table</button>
                     </div>
                 </dialog> 
+
                     <dialog id="view-select" container-="fill" popover>
                     <div box-="square" id="content" class="panel" shear-="top">
                         <div class="header"><span>View</span><span>ESC</span></div>
-                        <p>view panel popup - select what columns you want visible</p>
+                        <p>view panel popup - select what columns you want visible. There should be a list of the table headers and the user will be able to navigate them and click checkboxes to choose which ones they want. There should be a checkbox to select all/select none. This panel is split in two vertical sections, one with all the headers (with the checkboxes), and one with the order. The order gets populated by the headers that have been checked. The user can move headers up or down in order by clicking on them and then pressing less than or greater than keystrokes. Less than moves the selected header down the list, and greater than moves the selected header up the list. When the user clicks OK, the data loads into the table like in App.tsx. </p>
                         <button>OK</button>
                     </div>
                 </dialog> 
+
 <dialog id="query-select" container-="fill" popover>
                     <div box-="square" id="content" class="panel" shear-="top">
                         <div class="header"><span>Edit SQL Query</span><span>ESC</span></div>
-                        <p>sql query panel popup</p>
-                        <button>OK</button>
+                        <p>sql query panel popup - this panel lets the user create, test, and save a SQL query. Use case: the user wants only a subset of rows from a table, or wants to join a table, or wants to do a one-off command like adding a column to a table. The user should not be able to drop table or delete rows or columns. This would be used upstream of the table selector and view selector, but only if the user opens the query-select panel. There is a field to save the query (query plus a title, plus what database we are currently connected to) which will be saved locally to a saved-queries.yaml file that we should make. </p>
+                        <button>Preview</button>
+                        <button>Run</button>
+                        <button>Save Query</button>
                     </div>
                 </dialog> 
 <dialog id="save-select" container-="fill" popover>
                     <div box-="square" id="content" class="panel" shear-="top">
                         <div class="header"><span>Open SQL Query</span><span>ESC</span></div>
-                        <p>open sql query panel popup</p>
-                        <button>OK</button>
+                        <p>open saved sql query panel popup - this panel lets the user browse their saved sql queries (loaded from the saved-queries.yaml file). When they select one, they can choose to send it to the query editor (query-select dialog) or they can run the query.</p>
+                        <button>Run</button>
+                        <button>Edit</button>
                     </div>
                 </dialog> 
-<dialog id="buffer-select" container-="fill" popover>
+<dialog id="register-select" container-="fill" popover>
                     <div box-="square" id="content" class="panel" shear-="top">
-                        <div class="header"><span>Clipboard & Buffers</span><span>ESC</span></div>
-                        <p>show clipboard, set and save buffer values panel popup</p>
-                        <button>OK</button>
+                        <div class="header"><span>Clipboard & Registers</span><span>ESC</span></div>
+                        <p>show clipboard, set and save register values panel popup - in this panel, the user can see what is in their system clipboard, and can also see what is in their vim-like registers (registers a, b, and c). the user can edit the vim-like registers and save them, and this will write to a registers.yaml so that it is persistent. The registers save on 'change', so there is no 'save' button.</p>
+                        <button>Close</button>
                     </div>
-                </dialog> </body>
+                </dialog> 
+
+<dialog id="help-select" container-="fill" popover>
+                    <div box-="square" id="content" class="panel" shear-="top">
+                        <div class="header"><span>Help!</span><span>ESC</span></div>
+                        <p>This will be all the keybindings and what they do. It would be cool if there were checkboxes next to them (like in the view-select panel) and if you do the checkbox then you would get a second menu-bar-like bar underneath the menu bar, with the keystrokes you checked on it (not their definitions, just the keystrokes)</p>
+                        <button>Close</button>
+                    </div>
+                </dialog> 
+            </body>
 </html>
