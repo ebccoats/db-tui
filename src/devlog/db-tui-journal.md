@@ -108,6 +108,10 @@ Can you break down how I should approach doing all this stuff? Make a list of fe
 I would like to get one panel at a time working, but I also would like to make the panels components (is component the right word? reuseable for react). 
 ```
 
+OK I dropped what it recommended into src/devlog/next-steps.md and I took the first step of porting the layout over into components/layout files by making the dog splashscreen into a tsx. It got mad about the symbols in the ASCII so I had to import it from text.
+
+I think I can get the rest working tomorrow! It's 7pm and my brain is tired from making that ASCII dog.
+
 # Running list
 Some commands I want for the table interaction eventually: 
 
