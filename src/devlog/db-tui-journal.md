@@ -59,3 +59,23 @@ Maybe the db table selector will be based on netrw. So controls:
 - favorite a table: f (this will put an ascii smiley )
 
 Gemini will make a javascript unicode tree-maker when I want it to. (tomorrow)
+
+## Day 4
+
+Today I'm reworking the layout and mapping it into React. I redid it to have buttons that create dialog popups for setup and stuff, so most of the screen real estate is for the table data. 
+
+TODO today: 
+- Get layout into React
+- Set up mini-buffer for keystrokes
+- Set up React components for the dialog box settings
+- ctrl-f pagedown, ctrl-b pageup in whatever field is active (table, settings panel)
+- j/k up and down an element on the current depth, l/h up/down depth
+- :wq save settings in an open panel & close panel
+- 
+
+
+# Running list
+Some commands I want for the table interaction eventually: 
+
+- toggle fold, to fold/hide column: za
+- move column earlier or later in layout: :m +1 / :m -1 

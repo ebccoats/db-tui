@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-webtui-theme="dark">
+<html lang="en" data-webtui-theme="catppuccin-frappe">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <!-- Optional: Link your external CSS file -->
     <link rel="stylesheet" href="../node_modules/@webtui/css/dist/full.css">
+    <link rel="stylesheet" href="../node_modules/@webtui/theme-catppuccin/dist/index.css">
     <style>
         :root {
             overscroll-behavior: none;
@@ -26,9 +27,11 @@
             flex-direction: row;
             justify-content: space-between;
             /* background-color: blue; */
-            width: 100%;
-            height: 2lh;
+            /* width: 100%; */
+            height: 3lh;
         }
+
+        
 
         .main {
             display: flex;
@@ -38,20 +41,12 @@
             height: 100%;
         }
         
-        .browser-controls-stripe {
-            display: flex;
-            flex-direction: row;
-            justify-content: flex-start;
-            /* background-color: orange; */
-            height: 10lh;
+        .browser-panel {
+            background-color: orange;
         }
         
         .browser {
-            flex-direction: column;
-            /* background-color: salmon; */
-            width: 30ch;
-            height: 10lh;
-            overflow-y: auto;
+            background-color: salmon;
         }
 
         .controls {
@@ -93,54 +88,30 @@
             width: 30ch;
             position: sticky;
         }
+        .panel {
+            height: 100%;
+            shear-: top;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         
-        <div class="main">
-            <div class="browser-controls-stripe">
-                <div class="browser">
-                    <div box-="round" shear-="top" class="fill">
-                        <div class="header"><span>DBs & Tables</span></div>
-                        <details is-="accordion">
-                            <summary>nested tree</summary>
-                            <definition>
-                        
-                                <ul marker-="open tree">
-                                    <li>Nested list</li>
-                                    <li>more nesting</li>
-                                    <li><details is-="accordion">
-                                            <summary>and more</summary>
-                                            <definition>
-                                                <ul>
-                                                    <li>stuff</li>
-                                                    <li>stuff 2</li>
-                                                    <li>stuff 3</li>
-                                                </ul>
-                                            </definition>
-
-                                        </details>
-                                    </li>
-                                </ul>
-                            
-                        </definition>
-                    </details>
-            </div>
-        
-                </div>
-                <div class="controls">
-                    <div box-="round" shear-="top" class="fill">
-                        <div class="header"><span>Controls</span></div>
-                    </div>
-
-                </div>
-            </div>
-            <div class="top">
-                <div is-="separator"></div>
-            INFO BAR (like INSERT MODE etc)
-
+        <div class="top" box-="square" shear-="top">
+            <div class="header"><span>Menu</span></div>
+            <div>
+                <button popovertarget="database-select" size-="small">\d database</button>
+                <button popovertarget="table-select" size-="small" disabled>\t table</button>
+                <button popovertarget="view-select" size-="small">\v view</button>
+                <button popovertarget="query-select" size-="small">\e edit query</button>
+                <button popovertarget="save-select" size-="small">\o open query</button>
+                <button popovertarget="buffer-select" size-="small">\y clipboard</button>
+                Why won't this text align right?
+            </div>  
         </div>
+        <div class="main">
+           
+            
             <div class="data">
                 <table>
                     <thead>
@@ -177,8 +148,46 @@
 
     </div>
      
-        
-
-
-</body>
+       <dialog id="database-select" container-="fill" popover>
+                    <div box-="square" id="content" class="panel" shear-="top">
+                        <div class="header"><span>Database Connection</span><span>ESC</span></div>
+                        <p>Database panel popup</p>
+                        <button>OK</button>
+                    </div>
+                </dialog> 
+        <dialog id="table-select" container-="fill" popover>
+                    <div box-="square" id="content" class="panel" shear-="top">
+                        <div class="header"><span>Tables in [DB]</span><span>ESC</span></div>
+                        <p>table panel popup</p>
+                        <button>OK</button>
+                    </div>
+                </dialog> 
+                    <dialog id="view-select" container-="fill" popover>
+                    <div box-="square" id="content" class="panel" shear-="top">
+                        <div class="header"><span>View</span><span>ESC</span></div>
+                        <p>view panel popup - select what columns you want visible</p>
+                        <button>OK</button>
+                    </div>
+                </dialog> 
+<dialog id="query-select" container-="fill" popover>
+                    <div box-="square" id="content" class="panel" shear-="top">
+                        <div class="header"><span>Edit SQL Query</span><span>ESC</span></div>
+                        <p>sql query panel popup</p>
+                        <button>OK</button>
+                    </div>
+                </dialog> 
+<dialog id="save-select" container-="fill" popover>
+                    <div box-="square" id="content" class="panel" shear-="top">
+                        <div class="header"><span>Open SQL Query</span><span>ESC</span></div>
+                        <p>open sql query panel popup</p>
+                        <button>OK</button>
+                    </div>
+                </dialog> 
+<dialog id="buffer-select" container-="fill" popover>
+                    <div box-="square" id="content" class="panel" shear-="top">
+                        <div class="header"><span>Clipboard & Buffers</span><span>ESC</span></div>
+                        <p>show clipboard, set and save buffer values panel popup</p>
+                        <button>OK</button>
+                    </div>
+                </dialog> </body>
 </html>
