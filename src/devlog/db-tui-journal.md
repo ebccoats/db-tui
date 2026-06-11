@@ -112,11 +112,36 @@ OK I dropped what it recommended into src/devlog/next-steps.md and I took the fi
 
 I think I can get the rest working tomorrow! It's 7pm and my brain is tired from making that ASCII dog.
 
+### Some more thoughts on webtui
+
+I like the limited design vocabulary, it's a cool challenge. Also the keyboard-first interaction. 
+
+
+## Day 4
+
+OK I am starting out by reading the "next steps" doc that Cursor wrote for me at the end of the day yesterday.
+
+#### Some things
+- I don't really understand the difference between components and hooks in React
+- I do understand state.
+- I googled "app shell" and went down a rabbit hole of github searches for pre-set-up repos (boilerplate?). I guess that's the appeal of Ruby on Rails?
+- Next Steps is giving me 5 buckets of stuff to work on: App shell, Global keyboard system, App panels, App data table, Backend persistent settings.
+- Got sidetracked from reading the whole thing by starting in on porting the layout over. Then got sidetracked googling wtf `@layer base, utils, components` are.
+    - QUESTION: in webtui, does utils override components or is it the other way around?? 
+- QUESTION: In React where do you get the <head> metadata from?? Is it in main.tsx? 
+- setting HTML props in jsx is a pain in the ass. "..." and camelCase...
+- I'm moving everything out of layout.html and most stuff out of App.tsx. I am getting tons of errors but I figure I will get Cursor to look at what I did and talk me through fixing this stuff and why it broke. 
+
+Ok I moved over everything in the `<style>` tags into style.css and checked that nothing broke. Yay. Now moving it over into the app...
+
+
+
 # Running list
 Some commands I want for the table interaction eventually: 
 
 - toggle fold, to fold/hide column: za
 - move column earlier or later in layout: :m +1 / :m -1 
+- Make sure that the saved databases are OPTIONAL and won't crash the app if they are not online.
 
 # Notes on the story of the devlog/for editing
 
