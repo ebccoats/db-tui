@@ -5,6 +5,7 @@ export type TreeListProps<T> = {
     items: T[]
     getKey: (item: T) => string
     getLabel: (item: T) => string
+    getDisabled?: (item: T) => boolean
     onSelect: (item: T) => void
     selectedIndex?: number
 }
@@ -14,6 +15,7 @@ export function TreeList<T>({
     items,
     getKey,
     getLabel,
+    getDisabled,
     onSelect,
     selectedIndex,
 }: TreeListProps<T>) {
@@ -25,7 +27,10 @@ export function TreeList<T>({
                     key={getKey(item)}
                     className="tree-row"
                     data-active={selectedIndex === index ? 'true' : undefined}
-                    onClick={() => onSelect(item)}
+                    data-disabled={getDisabled?.(item) ? 'true' : undefined}
+                    onClick={() => {
+                        if (!getDisabled?.(item)) onSelect(item)
+                    }}
                     role="button"
                     tabIndex={-1}
                 >

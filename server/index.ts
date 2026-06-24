@@ -1,6 +1,6 @@
 import { config } from './config'
 import http from 'node:http'
-import { listTables, getTable, updateCell } from './db'
+import { listTables, getTable, updateCell, pingConnection } from './db'
 import { readJsonBody } from './serverUtils'
 import type { CellValue } from '../src/types'
 
@@ -42,13 +42,14 @@ const server = http.createServer(async (request, response) => {
         response.end(JSON.stringify({ ok: true}))
         return
       } catch (error) {
-        if (error instanceof Error && (
-          error.message.startsWith('Invalid table name') ||
+        if (
+          error instanceof Error && 
+          (error.message.startsWith('Invalid table name') ||
           error.message.startsWith('Unknown column') ||
           error.message.startsWith('Cannot update') ||
           error.message.startsWith('Missing primary key') ||
-          error.message === 'Row not found' 
-        )) {
+          error.message === 'Row not found')
+        ) {
           response.writeHead(400, { 'Content-Type': 'application/json'})
           response.end(JSON.stringify({error: error.message}))
           return
@@ -63,6 +64,7 @@ const server = http.createServer(async (request, response) => {
       response.end(JSON.stringify(tables))
       return
     }
+    
     if (request.method === 'GET' && pathname.startsWith('/api/tables/')) {
       const tableName = pathname.slice('/api/tables/'.length)
 
@@ -85,14 +87,21 @@ const server = http.createServer(async (request, response) => {
         }
         throw error
       }
-      return
     }
+
     if (request.method === 'GET' && pathname === '/api/connections') {
-      const connections = config.connections.map(({ id, name }) => ({ id, name }))
+      const connections = await Promise.all(
+        config.connections.map(async ({ id, name }) => ({ 
+          id, 
+          name,
+          reachable: await pingConnection(id), 
+        })),
+      )
       response.writeHead(200, { 'Content-Type': 'application/json' })
       response.end(JSON.stringify(connections))
       return
     }
+
     response.writeHead(404)
     response.end('Not found')
   } catch (error) {
@@ -101,6 +110,7 @@ const server = http.createServer(async (request, response) => {
     response.end(JSON.stringify({ error: 'Server error' }))
   }
 })
+
 server.listen(port, () => {
   console.log(`API http://localhost:${port}`)
 })

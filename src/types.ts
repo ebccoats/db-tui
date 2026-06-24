@@ -31,4 +31,5 @@ export type CellValue =
   export type ConnectionSummary = {
     id: string
     name: string
+    reachable: boolean
   }

@@ -11,6 +11,23 @@ type UpdateCellInput = {
   value: CellValue
 }
 
+export async function pingConnection(connectionId: string): Promise<boolean> {
+  const { url } = getConnection(connectionId)
+  const pool = new Pool({
+    connectionString: url,
+    connectionTimeoutMillis: 3000,
+    max: 1,
+  })
+  try {
+    await pool.query('SELECT 1')
+    return true
+  } catch {
+    return false
+  } finally {
+    await pool.end()
+  }
+}
+
 function getPool(connectionId?: string): pg.Pool {
   const { id, url } = getConnection(connectionId)
   let pool = pools.get(id)
@@ -143,4 +160,3 @@ export async function getTable(tableName: string, connectionId?: string): Promis
     rows: result.rows as Row[],
   }
 }
-

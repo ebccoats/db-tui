@@ -7,6 +7,7 @@ type UseListNavigationOptions = {
     itemCount: number
     enabled: boolean
     onConfirm: (index: number) => void
+    isItemSelectable?: (index: number) => boolean
 }
 
 function isTypingInFormControl(event: KeyboardEvent): boolean {
@@ -23,6 +24,7 @@ export function useListNavigation({
     itemCount,
     enabled,
     onConfirm,
+    isItemSelectable = () => true,
 }: UseListNavigationOptions) {
     const [selectedIndex, setSelectedIndex] = useState(0)
 
@@ -43,7 +45,9 @@ export function useListNavigation({
                     setSelectedIndex((i) => Math.max(0, i - 1))
                     break
                 case 'list-select':
-                    onConfirm(selectedIndex)
+                    if (isItemSelectable(selectedIndex)) {
+                        onConfirm(selectedIndex)
+                    }
                     break
             }
         }
@@ -54,7 +58,7 @@ export function useListNavigation({
             (action) => dispatchAction(action),
             { shouldIgnore: isTypingInFormControl },
         )
-    }, [enabled, itemCount, onConfirm, selectedIndex])
+    }, [enabled, itemCount, onConfirm, selectedIndex, isItemSelectable])
 
     return { selectedIndex }
 }

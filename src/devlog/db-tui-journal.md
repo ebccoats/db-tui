@@ -158,6 +158,15 @@ Took a break for about a week and a half to work on other things. My todo today:
 - Get the display/edit table working
 - Understand how the vim keymapping works
 
+First up I am fixing the program so that if one of the db connections does not work, it doesn't crash the program. So that means: 
+- Adding a ping function in db.ts
+- some other stuff
+
+OK I fixed it. But I kind of misunderstood the project, I have to `npm run server` and `npm run dev` and I thought `npm run server` was literally the database. Cursor explained to me that this is just the API server, which now I understand. The database doesn't have to be a thing running, it's a file somewhere that gets added to by API. Or something like that.
+
+Pushing the commit now
+
+
 
 # Running list
 Some commands I want for the table interaction eventually: 
