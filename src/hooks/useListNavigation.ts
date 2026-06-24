@@ -60,5 +60,5 @@ export function useListNavigation({
         )
     }, [enabled, itemCount, onConfirm, selectedIndex, isItemSelectable])
 
-    return { selectedIndex }
+    return { selectedIndex, setSelectedIndex }
 }

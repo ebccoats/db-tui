@@ -193,6 +193,7 @@ Then, getting the view panel working. View panel should:
 
 OK I got it to the point where now you can do the basics of the view panel and select columns. Still working on it, but it's working so I'm pushing it to the repo
 
+Slowly working through the view thing...
 
 #### Stuff to look up:
 - useEffect, useRef, useState

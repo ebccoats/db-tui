@@ -65,6 +65,10 @@ export function ViewPanel({
         if (!panelEnabled) return
 
         function onKeyDown(event: KeyboardEvent) {
+            if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+                return
+            } 
+
             if (event.key === 'h') {
                 event.preventDefault()
                 setFocusedPane('selected')
@@ -73,11 +77,22 @@ export function ViewPanel({
                 event.preventDefault()
                 setFocusedPane('available')
             }
+            
+            if (focusedPane !== 'selected') return
+
+            if (event.key === '<') {
+                event.preventDefault()
+                handleMoveUp()
+            }
+            if (event.key === '>') {
+                event.preventDefault()
+                handleMoveDown()
+            }
         }
 
         document.addEventListener('keydown', onKeyDown, true)
         return () => document.removeEventListener('keydown', onKeyDown, true)
-    }, [panelEnabled])
+    }, [panelEnabled, focusedPane, selectedNames.length, selectedNav.selectedIndex])
   
     useEffect(() => {
         setSelectedNames([])
@@ -87,6 +102,38 @@ export function ViewPanel({
     function handleOk() {
         if (selectedNames.length === 0) return
         onConfirm(selectedNames)
+    }
+
+    function moveColumnUp(index: number) {
+        setSelectedNames((prev) => {
+            if (index <= 0) return prev
+            const next = [...prev]
+            ;[next[index - 1], next[index]] = [next[index], next[index - 1]]
+            return next
+        })
+    }
+
+    function moveColumnDown(index: number) {
+        setSelectedNames((prev) => {
+            if (index < 0 || index >= prev.length - 1) return prev
+            const next = [...prev]
+            ;[next[index], next[index + 1]] = [next[index + 1], next[index]]
+            return next
+        })
+    }
+
+    function handleMoveUp() {
+        const index = selectedNav.selectedIndex
+        if (index <= 0) return
+        moveColumnUp(index)
+        selectedNav.setSelectedIndex(index - 1)
+    }
+
+    function handleMoveDown() {
+        const index = selectedNav.selectedIndex
+        if (index >= selectedNames.length - 1) return
+        moveColumnDown(index)
+        selectedNav.setSelectedIndex(index + 1)
     }
 
     if (!tableName) {
@@ -100,7 +147,7 @@ export function ViewPanel({
     return (
         <>
         <p>
-            Choose columns to appear. j/k move, enter add/remove, h left pane, l right pane
+            Choose columns to appear. j/k move, enter add/remove, h left pane, l right pane, &lt; &gt; reorder in left pane
         </p>
 
         <div className="view-panel-body">
