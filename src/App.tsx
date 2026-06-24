@@ -1,146 +1,136 @@
-import { useRef, useEffect, useState } from 'react'
-import type { CellValue, ConnectionSummary, TableResult, ColumnMeta } from './types'
-import { useTableNavigation } from './hooks/vimTableNavigator'
-import { getRowKey, getPrimaryKeyValues } from './rowUtils'
+import { useEffect, useState } from 'react'
+import type { ConnectionSummary } from './types'
+import { AppShell } from './components/layout/AppShell'
+import { PanelFrame } from './components/panels/PanelFrame'
+import { DatabasePanel } from './components/panels/DatabasePanel'
+import { TablePanel } from './components/panels/TablePanel'
+import { HelpPanel } from './components/panels/HelpPanel'
+import { useGlobalKeymap } from './hooks/useGlobalKeymap'
 
-type Screen = 'connections' | 'tables' | 'data'
+export type PanelId = 'database-select' | 'table-select' | 'help-select'
 
 export default function App() {
-  const [screen, setScreen] = useState<Screen>('connections')
+  const [openPanel, setOpenPanel] = useState<PanelId | null>(null)
+
   const [connections, setConnections] = useState<ConnectionSummary[]>([])
-  const [tables, setTables] = useState<string[]>([])
+  const [connectionsLoading, setConnectionsLoading] = useState(true)
+  const [connectionsError, setConnectionsError] = useState<string | null>(null)
+
   const [selectedConnection, setSelectedConnection] = useState<ConnectionSummary | null>(null)
-  const [selectedTable, setSelectedTable] = useState<string | null>(null)
-  const [tableData, setTableData] = useState<TableResult | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-
-  const tableRef = useRef<HTMLTableElement>(null) 
-  const isTableReady = screen === 'data' && !loading && !error && (tableData?.rows.length ?? 0) > 0 
-  const { active, mode, caretPlacement, exitEdit } = useTableNavigation(tableRef, isTableReady)
-
   
+  const [tables, setTables] = useState<string[]>([])
+  const [tablesLoading, setTablesLoading] = useState(false)
+  const [tablesError, setTablesError] = useState<string | null>(null)
+
+  const [selectedTable, setSelectedTable] = useState<string | null>(null)
+  // tableData comes later when View panel is wired up
 
   useEffect(() => {
-    if (screen !== 'connections') return
+    setConnectionsLoading(true)
+    setConnectionsError(null)
 
-    setLoading(true)
-    setError(null)
     fetch('/api/connections')
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
       })
       .then((data: ConnectionSummary[]) => setConnections(data))
-      .catch((err) => setError(String(err)))
-      .finally(() => setLoading(false))
-    }, [screen])
+      .catch((err) => setConnectionsError(String(err)))
+      .finally(() => setConnectionsLoading(false))
+    }, [])
 
-  useEffect(() => {
-    if (screen !== 'tables' || !selectedConnection) return
+    useEffect(() => {
+      if (!selectedConnection) {
+        setTables([])
+        return
+      }
 
-    setLoading(true)
-    setError(null)
+    setTablesLoading(true)
+    setTablesError(null)
+
     fetch(`/api/tables?connection=${selectedConnection.id}`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
       })
-      .then((data: string[]) => setTables(data))
-      .catch((err) => setError(String(err)))
-      .finally(() => setLoading(false))
-  }, [screen, selectedConnection])
+      .then((data:string[]) => setTables(data))
+      .catch((err) => setTablesError(String(err)))
+      .finally(() => setTablesLoading(false))
+  }, [selectedConnection])
 
-  useEffect(() => {
-    if (screen !== 'data' || !selectedConnection || !selectedTable) return
-
-    setLoading(true)
-    setError(null)
-    fetch(`/api/tables/${selectedTable}?connection=${selectedConnection.id}`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return res.json()
-      })
-      .then((data: TableResult) => setTableData(data))
-      .catch((err) => setError(String(err)))
-      .finally(() => setLoading(false))
-  }, [screen, selectedConnection, selectedTable])
- 
-  if (loading) return <p>Loading</p>
-  if (error) return <p>Error: {error}</p>
-
-
-  // Screen 1: pick database
+  function openPanelById(id: PanelId) {
+    setOpenPanel(id)
+  }
   
-
-  // Screen 2: pick table
-  if (screen === 'tables' && selectedConnection) {
-    return (
-      <div>
-        <button onClick={() => setScreen('connections')}> &lt;- Back</button>
-        <h1>{selectedConnection.name}</h1>
-        <h2>Choose a table</h2>
-        {tables.map((table) => (
-          <button
-            key={table}
-            onClick={() => {
-              setSelectedTable(table)
-              setScreen('data')
-            }}
-            >
-              {table}
-            </button>
-        ))}
-      </div>
-    )
+  function closePanel() {
+    setOpenPanel(null)
   }
 
-// Screen 3: data table
-if (!tableData) return <p>No table data</p>
+  useGlobalKeymap({
+    enabled: openPanel === null,
+    onOpenPanel: openPanelById,
+    hasConnection: selectedConnection !== null,
+  })
 
-return (
-  <div>
-    <button onClick={() => setScreen('tables')}> &lt;- Back </button>
-    <table ref={tableRef} tabIndex={0}>
-      <thead>
-        <tr>
-          {tableData.columns.map((col) => (
-            <th key={col.name}>{col.name}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {tableData.rows.map((row, rowIndex) => (
-          <tr key={getRowKey(row, rowIndex)} data-table-row={rowIndex + 1}>
-            {tableData.columns.map((col, columnIndex) => {
-              const isActive = active.row === rowIndex && active.col === columnIndex
-              const isEditingCell = mode === 'insert' && isActive
+  return (
+    <>
+      <AppShell
+        onOpenPanel={openPanelById}
+        hasConnection={selectedConnection !== null}
+        showSplash={selectedTable === null}
+      />
 
-              return (
-                <td key={col.name}
-                  data-active={isActive ? 'true' : undefined}
-                  >
-                  {isEditingCell ? (
-                    <CellEditor
-                      column={col}
-                      value={row[col.name]}
-                      caretPlacement={caretPlacement}
-                      onCommit={(newValue) => {
-                        saveCell(col.name, newValue).catch((err) => {
-                          setError(String(err))
-                        })
-                      }}
-                      />
-                  ) : (
-                    renderCellValue(row[col.name])
-                  )}
-                  </td>
-              )
-            })}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-)
+      <PanelFrame
+        id="database-select"
+        title="Database Connection"
+        open={openPanel === 'database-select'}
+        onClose={closePanel}
+      >
+        <DatabasePanel
+          connections={connections}
+          loading={connectionsLoading}
+          error={connectionsError}
+          enabled={openPanel === 'database-select'}
+          onConnect={(conn) => {
+            setSelectedConnection(conn)
+            setOpenPanel('table-select')
+          }}
+        />
+      </PanelFrame>
+
+      <PanelFrame
+        id="table-select"
+        title={
+          selectedConnection
+            ? `Tables in [${selectedConnection.name}]`
+            : 'Tables'
+        }
+        open={openPanel === 'table-select'}
+        onClose={closePanel}
+      >
+        <TablePanel
+          connectionName={selectedConnection?.name ?? null}
+          tables={tables}
+          loading={tablesLoading}
+          error={tablesError}
+          enabled={openPanel === 'table-select'}
+          onSelect={(table) => {
+            setSelectedTable(table)
+            closePanel()
+            // View panel next: setOpenPanel('view-select')
+          }}
+        />
+      </PanelFrame>
+
+      <PanelFrame
+        id="help-select"
+        title="Help"
+        open={openPanel === 'help-select'}
+        onClose={closePanel}
+      >
+        <HelpPanel />
+      </PanelFrame>
+    </>
+  )
+
 }

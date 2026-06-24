@@ -1,20 +1,61 @@
-import {DatabasePanel, HelpPanel, OpenQueryPanel, QueryPanel, RegistersPanel, TablePanel, ViewPanel } from "./"
-import { menuItems } from "../layout/MenuBar"
+import { useEffect, useRef, type ReactNode } from 'react'
 
-// do I need a PanelContents type here? What I am struggling with is what do I pass into the "PanelFrame(arg)" to make it know which panel to build? 
+type PanelFrameProps = {
+    id: string
+    title: string
+    children: ReactNode
+    open?: boolean
+    onClose?: () => void
+}
 
-export function PanelFrame(panel) {
-    <dialog id={panel.id} {...{"container-" : "fill"}} popover>
-        {/* THERE HAS TO BE a less painful way of setting custom html props, do I really have to type this stupid {...{"container-" : "fill"}} structure out for this next box?? IT'S A HUGE PAIN IN THE ASS */}
-                    <div box-="square" id="content" className="panel" shear-="top">
-                        <div className="header">
-                            <span>{panel.header}</span>
-                            <span>ESC</span>
-                        </div>
+export function PanelFrame({ id, title, children, open, onClose }: PanelFrameProps) {
+    const dialogRef = useRef<HTMLDialogElement>(null)
 
-                        {panel.content}
+    // React state -> native popover (only when 'open' is passed)
+    useEffect(() => {
+        const dialog = dialogRef.current
+        if (!dialog || open === undefined) return
 
+        if (open) {
+            if (!dialog.matches(':popover-open')) {
+                dialog.showPopover()
+            }
+        } else if (dialog.matches(':popover-open')) {
+            dialog.hidePopover()
+        }
+    }, [open])
+
+    // Tell React when the user closes via ESC / light dismiss
+    useEffect(() => {
+        const dialog = dialogRef.current
+        if (!dialog || !onClose) return
+
+        function handleToggle(e: Event) {
+            const toggle = e as ToggleEvent
+            if (toggle.newState === 'closed' && open ) {
+                onClose?.()
+            }
+        }
+
+        dialog.addEventListener('toggle', handleToggle)
+        return () => dialog.removeEventListener('toggle', handleToggle)
+    }, [onClose])
+
+    return (
+        <dialog
+            ref={dialogRef}
+            id={id}
+            popover="auto"
+            {...{'container-' : 'fill'}}
+            >
+                <div box-="square" className="panel" shear-="top">
+                    <div className="header">
+                        <span>{title}</span>
+                        <span>ESC</span>
                     </div>
-    </dialog>
 
+                    {children}
+                </div>
+            </dialog>
+    )
 }

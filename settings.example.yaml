@@ -8,6 +8,6 @@ connections:
     name: Local dummy data
     url: postgresql://emma@localhost:5432/dbtui
 
-  - id: internet-porn
-    name: Internet Porn neondb
-    url: postgresql://neondb_owner:npg_Te5msuF3jaKv@ep-dry-term-a5wj3eon-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+# - id: neon
+#   name: Neon staging
+#   url: postgresql://user:pass@ep-xxx.neon.tech/neondb?sslmode=require

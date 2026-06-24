@@ -1,25 +1,34 @@
 import { MenuBar } from "./MenuBar"
 import { SplashScreen } from "./SplashScreen"
 import { ShortcutBar } from "./ShortcutBar"
-import { DataTable } from "../data/DataTable"
+import type { PanelId } from '../../App'
 
-export function AppShell() {
+type AppShellProps = {
+    onOpenPanel: (id: PanelId) => void
+    hasConnection: boolean
+    showSplash: boolean
+}
+
+export function AppShell({
+    onOpenPanel,
+    hasConnection,
+    showSplash,
+}: AppShellProps) {
     return (
         <div className="container">
-
-            {MenuBar()}
-            {ShortcutBar()}
+            <MenuBar onOpenPanel={onOpenPanel} hasConnection={hasConnection} />
+            <ShortcutBar />
 
             <div className="main">
+                {showSplash && (
+                    <div className="splash-container">
+                        <SplashScreen />
+                    </div>
+                )}
 
-                {SplashScreen()}
-
-                {DataTable()}
-
-
-
+                {/* DataTable goes here once View panel + tableData are wired */}
+                <div className="data" hidden />
             </div>
-            {/* QUESTION: Should I put the dialog panels in here, or do I create the dialog panel when the button is pressed? Should I keep it as the button triggering the dialog id, or do I change it to be some kind of state machine in the panel frame where it knows what kind of panel to show? */}
         </div>
     )
 }

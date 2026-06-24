@@ -60,6 +60,11 @@
       top: 0;
   }
 
+  .menu-buttons {
+    display: flex;
+    gap: 1ch;   /* or 2ch if you want more air */
+  }
+
    .main {
       display: flex;
       flex-direction: column;
@@ -83,5 +88,21 @@
 
   .panel {
     height: 100%;
+  }
+
+  .tree-list {
+  font-family: ui-monospace, monospace;
+  margin: 0;
+  white-space: pre;
+  user-select: none;
+  }
+  .tree-root {
+    color: var(--foreground2);
+  }
+  .tree-row {
+    cursor: pointer;
+  }
+  .tree-row[data-active='true'] {
+    background: var(--background2);
   }
 }

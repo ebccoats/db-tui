@@ -21,6 +21,12 @@ export const tableInsertKeymap: KeyMap = {
     'Escape': { type: 'normal-mode'},
 }
 
+export const listKeymap: KeyMap = {
+    ...bind(['j', 'ArrowDown'], { type: 'list-down' }),
+    ...bind(['k', 'ArrowUp'], { type: 'list-up' }),
+    Enter: { type: 'list-select' },
+}
+
 export function resolveAction(key:string, map:KeyMap): VimAction | undefined {
     return map[key]
 }

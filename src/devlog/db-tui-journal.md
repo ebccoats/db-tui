@@ -129,11 +129,34 @@ OK I am starting out by reading the "next steps" doc that Cursor wrote for me at
 - Got sidetracked from reading the whole thing by starting in on porting the layout over. Then got sidetracked googling wtf `@layer base, utils, components` are.
     - QUESTION: in webtui, does utils override components or is it the other way around?? 
 - QUESTION: In React where do you get the <head> metadata from?? Is it in main.tsx? 
-- setting HTML props in jsx is a pain in the ass. "..." and camelCase...
+- setting HTML props in jsx is a pain in the ass. "..." and camelCase... there has to be a better way???
 - I'm moving everything out of layout.html and most stuff out of App.tsx. I am getting tons of errors but I figure I will get Cursor to look at what I did and talk me through fixing this stuff and why it broke. 
 
 Ok I moved over everything in the `<style>` tags into style.css and checked that nothing broke. Yay. Now moving it over into the app...
 
+Well everything is pretty broken now, but I think my broken code is clear enough that Cursor can tell me how to fix it.
+
+Feeling very lost. Just copying stuff over by hand, Cursor's explanations are not clicking for me. I will just follow its instructions until something clicks. 
+
+
+## Day 5
+
+Pretty frustrating. Cursor keeps telling me high level what I need to change and giving snippets of code that, if I understood how React works, I would be able to use as a guide... but becaue I don't understand how React works really yet, I keep just breaking it more as I guess whether the thing goes inside a function or not or whatever. 
+
+So I asked it to give me what the whole files should look like and I will just copy it over and try to figure it out.
+
+#### Stuff I learned:
+- You have to import components from their files
+
+Ok now I'm getting sidetracked by updating my vscode vim keymapping... 
+
+
+## Day 6
+
+Took a break for about a week and a half to work on other things. My todo today:
+
+- Get the display/edit table working
+- Understand how the vim keymapping works
 
 
 # Running list

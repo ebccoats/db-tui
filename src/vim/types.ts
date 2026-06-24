@@ -5,3 +5,6 @@ export type VimAction =
     | { type: 'insert-mode-start' }
     | { type: 'insert-mode-end' }
     | { type: 'normal-mode' }
+    | { type: 'list-up' }
+    | { type: 'list-down' }
+    | { type: 'list-select' }
