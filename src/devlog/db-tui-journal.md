@@ -166,6 +166,22 @@ OK I fixed it. But I kind of misunderstood the project, I have to `npm run serve
 
 Pushing the commit now
 
+Ok now I am working on getting the selected table's data to display again. I am typing stuff enough to recognize some things and be curious about them, like what are the things I'm importing from 'react' all the time like useEffect, useRef, useState? Also jsx which seems really annoying that I can't use () <> in a return but makes sense I guess, those can live in a string somewhere and code is what matters in the return.
+
+Anyway that's done! 
+
+Next up: getting the view thing working at least for 'order by'. 
+
+
+#### Stuff to look up:
+- useEffect, useRef, useState
+- jsx basics & constraints
+- arrow functions again
+- const [thing, setThing] = useSomething <--- what is this
+- what is the ({},[stuff in here]) thing doing?
+
+
+
 
 
 # Running list

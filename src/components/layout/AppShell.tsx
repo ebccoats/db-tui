@@ -7,12 +7,14 @@ type AppShellProps = {
     onOpenPanel: (id: PanelId) => void
     hasConnection: boolean
     showSplash: boolean
+    children?: React.ReactNode
 }
 
 export function AppShell({
     onOpenPanel,
     hasConnection,
     showSplash,
+    children,
 }: AppShellProps) {
     return (
         <div className="container">
@@ -25,9 +27,7 @@ export function AppShell({
                         <SplashScreen />
                     </div>
                 )}
-
-                {/* DataTable goes here once View panel + tableData are wired */}
-                <div className="data" hidden />
+                {children}
             </div>
         </div>
     )
