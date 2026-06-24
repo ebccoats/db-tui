@@ -170,12 +170,34 @@ Ok now I am working on getting the selected table's data to display again. I am 
 
 Anyway that's done! 
 
-Next up: getting the view thing working at least for 'order by'. 
+Next up: 
+
+Then, getting the view panel working. View panel should:
+- have an area for instructions/info, then be divided into two vertically scrollable divs (right side, left side). Focus can shift between these two sides, but each side's item will stay selected (so user doesn't lose their place when they switch back and forth, they can do different things in each panel).
+- show you all the columns in the selected table, in a navigable tree view. (right side)
+    - these should be in a scrollable div on the right hand side of the panel 
+    - hitting enter will copy the highlighted column name(s) into the 'selected columns' div (the left one).
+    - hitting shift-enter will remove the highlighted column(s) from the 'selected columns' div (the left one).
+- show you all the selected columns, in order they will be shown in on the DataTable view. This should be in navigable tree view. (left side)
+    - '<' key moves the highlighted column name up in order
+    - '>' key moves the highlighted column name down in order
+    - let you choose a primary and secondary column to order by. This will be indicated by a badge [1 order] [2 order] next to the column name. This is done by highlighting the column name and pressing 1 or 2 key to toggle it.
+    - enter will remove the highlighted item from this div
+- at the bottom of the panel will show text '/' and when user pressses '/' they can then type, text will appear as they type and whichever side is in focus will filter column name by whatever is entered into this field (without needing to hit enter).
+- behavior for both sides (depending on which one is focused):
+    - j/k for navigating up and down the list
+    - G jumps to bottom of the list, gg jumps to top of list
+    - ctrl-l focuses right div
+    - ctrl-h focuses left div
+
+
+OK I got it to the point where now you can do the basics of the view panel and select columns. Still working on it, but it's working so I'm pushing it to the repo
 
 
 #### Stuff to look up:
 - useEffect, useRef, useState
 - jsx basics & constraints
+    - syntax is crazy `{...(id === 'view-select' ? {'size-' : 'full' } : {})}`
 - arrow functions again
 - const [thing, setThing] = useSomething <--- what is this
 - what is the ({},[stuff in here]) thing doing?

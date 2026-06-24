@@ -6,6 +6,7 @@ import type { PanelId } from '../../App'
 type AppShellProps = {
     onOpenPanel: (id: PanelId) => void
     hasConnection: boolean
+    hasTable: boolean
     showSplash: boolean
     children?: React.ReactNode
 }
@@ -13,12 +14,17 @@ type AppShellProps = {
 export function AppShell({
     onOpenPanel,
     hasConnection,
+    hasTable,
     showSplash,
     children,
 }: AppShellProps) {
     return (
         <div className="container">
-            <MenuBar onOpenPanel={onOpenPanel} hasConnection={hasConnection} />
+            <MenuBar 
+                onOpenPanel={onOpenPanel} 
+                hasConnection={hasConnection} 
+                hasTable={hasTable}
+            />
             <ShortcutBar />
 
             <div className="main">

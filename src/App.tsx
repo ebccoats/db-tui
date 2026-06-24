@@ -1,16 +1,22 @@
 import { useEffect, useState, useRef } from 'react'
-import type { ConnectionSummary, TableResult, CellValue } from './types'
+import type { ConnectionSummary, TableResult, CellValue, ColumnMeta } from './types'
 import { AppShell } from './components/layout/AppShell'
 import { PanelFrame } from './components/panels/PanelFrame'
 import { DatabasePanel } from './components/panels/DatabasePanel'
 import { TablePanel } from './components/panels/TablePanel'
+import { ViewPanel } from './components/panels/ViewPanel'
 import { HelpPanel } from './components/panels/HelpPanel'
 import { useGlobalKeymap } from './hooks/useGlobalKeymap'
 import { useTableNavigation } from './hooks/vimTableNavigator'
 import { DataTable } from './components/data/DataTable'
 import { getPrimaryKeyValues } from './rowUtils'
+import { applyVisibleColumns } from './tableUtils'
 
-export type PanelId = 'database-select' | 'table-select' | 'help-select'
+export type PanelId = 
+  | 'database-select' 
+  | 'table-select' 
+  | 'view-select'
+  | 'help-select'
 
 export default function App() {
   const [openPanel, setOpenPanel] = useState<PanelId | null>(null)
@@ -26,6 +32,12 @@ export default function App() {
   const [tablesError, setTablesError] = useState<string | null>(null)
 
   const [selectedTable, setSelectedTable] = useState<string | null>(null)
+
+  const [viewColumns, setViewColumns] = useState<ColumnMeta[]>([])
+  const [viewColumnsLoading, setViewColumnsLoading] = useState(false)
+  const [viewColumnsError, setViewColumnsError] = useState<string | null>(null)
+
+  const [visibleColumns, setVisibleColumns] = useState<string[] | null>(null)
 
   const [tableData, setTableData] = useState<TableResult | null>(null)
   const [tableDataLoading, setTableDataLoading] = useState(false)
@@ -73,7 +85,37 @@ export default function App() {
   }, [selectedConnection])
 
   useEffect(() => {
-    if (!selectedConnection || !selectedTable) {
+    if (
+      openPanel !== 'view-select' ||
+      !selectedConnection ||
+      !selectedTable
+    ) {
+      return
+    }
+
+    setViewColumnsLoading(true)
+    setViewColumnsError(null)
+
+    fetch(
+      `/api/tables/${selectedTable}?connection=${selectedConnection.id}`,
+    )
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return res.json()
+      })
+      .then((data: TableResult) => setViewColumns(data.columns))
+      .catch((err) => setViewColumnsError(String(err)))
+      .finally(() => setViewColumnsLoading(false))
+    }, [openPanel, selectedConnection, selectedTable])
+
+
+  useEffect(() => {
+    if (
+      !selectedConnection || 
+      !selectedTable ||
+      !visibleColumns ||
+      visibleColumns.length === 0
+    ) {
       setTableData(null)
       return
     }
@@ -86,10 +128,12 @@ export default function App() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
       })
-      .then((data: TableResult) => setTableData(data))
+      .then((data: TableResult) => 
+        setTableData(applyVisibleColumns(data, visibleColumns))
+      )
       .catch((err) => setTableDataError(String(err)))
       .finally(() => setTableDataLoading(false))
-  }, [selectedConnection, selectedTable])
+  }, [selectedConnection, selectedTable, visibleColumns])
 
   function openPanelById(id: PanelId) {
     setOpenPanel(id)
@@ -103,6 +147,7 @@ export default function App() {
     enabled: openPanel === null,
     onOpenPanel: openPanelById,
     hasConnection: selectedConnection !== null,
+    hasTable: selectedTable !== null,
   })
 
   async function handleCellCommit(columnName: string, newValue: CellValue) {
@@ -156,6 +201,7 @@ export default function App() {
       <AppShell
         onOpenPanel={openPanelById}
         hasConnection={selectedConnection !== null}
+        hasTable={selectedTable !== null}
         showSplash={tableData === null && !tableDataLoading}
       >
         {tableDataLoading && <p>Loading table...</p>}
@@ -208,8 +254,30 @@ export default function App() {
           enabled={openPanel === 'table-select'}
           onSelect={(table) => {
             setSelectedTable(table)
+            setVisibleColumns(null)
+            setTableData(null)
+            setOpenPanel('view-select')
+          }}
+        />
+      </PanelFrame>
+
+      <PanelFrame
+        id="view-select"
+        title={
+          selectedTable ? `View settings for [${selectedTable}]` : 'View'
+        }
+        open={openPanel === 'view-select'}
+        onClose={closePanel}
+      >
+        <ViewPanel 
+          tableName={selectedTable}
+          columns={viewColumns}
+          loading={viewColumnsLoading}
+          error={viewColumnsError}
+          enabled={openPanel === 'view-select'}
+          onConfirm={(columns) => {
+            setVisibleColumns(columns)
             closePanel()
-            // View panel next: setOpenPanel('view-select')
           }}
         />
       </PanelFrame>

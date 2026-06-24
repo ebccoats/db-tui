@@ -5,19 +5,24 @@ type Options = {
     enabled: boolean
     onOpenPanel: (id: PanelId) => void
     hasConnection: boolean
+    hasTable: boolean
 }
 
 export function useGlobalKeymap({
     enabled,
     onOpenPanel,
     hasConnection,
+    hasTable,
 }: Options) {
     useEffect(() => {
         if (!enabled) return
 
         function handler(event: KeyboardEvent) {
             const target = event.target
-            if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) { 
+            if (
+                target instanceof HTMLInputElement || 
+                target instanceof HTMLTextAreaElement
+            ) { 
                 return
             }
 
@@ -30,6 +35,10 @@ export function useGlobalKeymap({
                 event.preventDefault()
                 onOpenPanel('table-select')
             }
+            if (event.key === 'v' && hasTable) {
+                event.preventDefault()
+                onOpenPanel('view-select')
+            }
             if (event.key === 'h') {
                 event.preventDefault()
                 onOpenPanel('help-select')
@@ -38,5 +47,5 @@ export function useGlobalKeymap({
 
         document.addEventListener('keydown', handler, true)
         return () => document.removeEventListener('keydown', handler, true)
-    }, [enabled, onOpenPanel, hasConnection])
+    }, [enabled, onOpenPanel, hasConnection, hasTable])
 }

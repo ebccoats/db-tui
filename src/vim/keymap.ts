@@ -27,6 +27,19 @@ export const listKeymap: KeyMap = {
     Enter: { type: 'list-select' },
 }
 
+// export const viewPanelKeymap: KeyMap = {
+//     ...bind(['j', 'ArrowDown'], { type: 'list-down' }),
+//     ...bind(['k', 'ArrowUp'], { type: 'list-up' }),
+//     '<': { type: 'swap-up' },
+//     '>': { type: 'swap-down' },
+//     '/': { type: 'activate-search' },
+//     '1': { type: 'order-primary' },
+//     '2': { type: 'order-secondary' },
+//     'Enter': { type: 'push-item' },
+//     'G': { type: 'list-bottom' },
+//     ...bind(['k', 'ArrowUp'], { type: 'list-up' }),
+// }
+
 export function resolveAction(key:string, map:KeyMap): VimAction | undefined {
     return map[key]
 }

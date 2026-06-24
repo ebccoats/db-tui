@@ -3,9 +3,14 @@ import type { PanelId } from '../../App'
 type MenuBarProps = {
     onOpenPanel: (id: PanelId) => void
     hasConnection: boolean
+    hasTable: boolean
 }
 
-export function MenuBar({ onOpenPanel, hasConnection }: MenuBarProps) {
+export function MenuBar({ 
+    onOpenPanel, 
+    hasConnection,
+    hasTable,
+}: MenuBarProps) {
     return (
         <div className="top" box-="square" shear-="top">
             <div className="header">
@@ -24,6 +29,13 @@ export function MenuBar({ onOpenPanel, hasConnection }: MenuBarProps) {
                     onClick={() => onOpenPanel('table-select')}
                 >
                     \t table 
+                </button>
+                <button
+                    {...{ 'size-' : 'small' }}
+                    disabled={!hasTable}
+                    onClick={() => onOpenPanel('view-select')}
+                >
+                    \v view
                 </button>
                 <button
                     {...{ 'size-' : 'small' }}

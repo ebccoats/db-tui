@@ -31,6 +31,10 @@
     background: var(--background2);
   }
 
+  pre {
+    background-color: transparent;
+  }
+
   /* This makes the spans inside "header" able to overlay on boxes, otherwise they look struck out. */
   .header { 
     display: flex;
@@ -90,19 +94,64 @@
     height: 100%;
   }
 
+  .view-panel-body {
+    display: flex;
+    gap: 2ch;
+    width: 100%;
+    min-height: 12rem;
+  }
+  .pane-container {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    min-height: 10lh;
+    flex-direction: row;
+  }
+  .view-pane {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1ch;
+    background: var(--background1);
+    min-height: 10lh;
+    height: 100%;
+  }
+  .view-pane[data-focused='true'] {
+    background: var(--background2);
+  }
+  .view-pane[data-focused='true'] pre {
+    background: var(--background2);
+    color: var(--foreground0);
+  }
+
+
+  .view-pane-label {
+    margin: 0 0 1ch;
+    color: var(--foreground0);
+  }
+  
+  .view-panel-footer {
+    margin-top: 1ch;
+  }
+
+  #view-select {
+    size-: full;
+    --dialog-offset-x: 2ch;
+    --dialog-offset-y: 1lh;
+  }
+
   .tree-list {
   font-family: ui-monospace, monospace;
   margin: 0;
   white-space: pre;
-  user-select: none;
+  user-select: none; 
   }
   .tree-root {
-    color: var(--foreground2);
+    color: var(--foreground3);
   }
   .tree-row {
     cursor: pointer;
   }
   .tree-row[data-active='true'] {
-    background: var(--background2);
+    background: var(--background3);
   }
 }

@@ -39,7 +39,7 @@ export function PanelFrame({ id, title, children, open, onClose }: PanelFramePro
 
         dialog.addEventListener('toggle', handleToggle)
         return () => dialog.removeEventListener('toggle', handleToggle)
-    }, [onClose])
+    }, [onClose, open])
 
     return (
         <dialog
@@ -47,6 +47,7 @@ export function PanelFrame({ id, title, children, open, onClose }: PanelFramePro
             id={id}
             popover="auto"
             {...{'container-' : 'fill'}}
+            {...(id === 'view-select' ? {'size-' : 'full' } : {})}
             >
                 <div box-="square" className="panel" shear-="top">
                     <div className="header">
