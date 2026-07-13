@@ -4,154 +4,162 @@
 @import '@webtui/theme-catppuccin';
 
 @layer base {
-  :root {
-    overscroll-behavior: none;
-    /* pointer-events: none; */
-  }
+    :root {
+        overscroll-behavior: none;
+        /* pointer-events: none; */
+    }
 }
 
-@layer utils {
-
-}
+@layer utils {}
 
 @layer components {
-  /* This is for the data tables */
-  table tr th,
-  table tr td {
-    padding-right: calc(1ch + 2ch); 
-    padding-left: calc(1ch + 1ch);
-  }
-  table tr th:first-of-type,
-  table tr td:first-of-type {
-    padding-right: calc(1ch + 1ch); 
-    padding-left: calc(1ch + 1ch);
-  }
 
-  table td[data-active="true"] {
-    background: var(--background2);
-  }
+    /* This is for the data tables */
+    table tr th,
+    table tr td {
+        padding-right: calc(1ch + 2ch);
+        padding-left: calc(1ch + 1ch);
+    }
 
-  pre {
-    background-color: transparent;
-  }
+    table tr th:first-of-type,
+    table tr td:first-of-type {
+        padding-right: calc(1ch + 1ch);
+        padding-left: calc(1ch + 1ch);
+    }
 
-  /* This makes the spans inside "header" able to overlay on boxes, otherwise they look struck out. */
-  .header { 
-    display: flex;
-    justify-content: space-between; 
-  }
+    table td[data-active="true"] {
+        background: var(--background2);
+    }
 
-  .header span { 
-    background-color: var(--background0);
-    padding: 0 1ch;
-  }
+    pre {
+        background-color: transparent;
+    }
 
-  .container {
-    display:flex;
-    flex-direction: column;
-    align-items: stretch;
-    /* background-color: white; */
-    height: 100vh;
-  }
+    /* This makes the spans inside "header" able to overlay on boxes, otherwise they look struck out. */
+    .header {
+        display: flex;
+        justify-content: space-between;
+    }
 
-  .top {
-      flex-direction: row;
-      justify-content: space-between;
-      background-color: var(--background0);
-      /* background-color: blue; */
-      height: 3lh;
-      position: sticky;
-      top: 0;
-  }
+    .header span {
+        background-color: var(--background0);
+        padding: 0 1ch;
+    }
 
-  .menu-buttons {
-    display: flex;
-    gap: 1ch;   /* or 2ch if you want more air */
-  }
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        /* background-color: white; */
+        height: 100vh;
+    }
 
-   .main {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      /* background-color: olive; */
-      height: 100%;
-  }
+    .top {
+        flex-direction: row;
+        justify-content: space-between;
+        background-color: var(--background0);
+        /* background-color: blue; */
+        height: 3lh;
+        position: sticky;
+        top: 0;
+    }
 
-  .splash-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-  }
+    .menu-buttons {
+        display: flex;
+        gap: 1ch;
+        /* or 2ch if you want more air */
+    }
 
-  .data-container {
-    height: 100%;
-    width: 100%;
-  }
+    .main {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        /* background-color: olive; */
+        height: 100%;
+    }
 
-  .panel {
-    height: 100%;
-  }
+    .splash-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
 
-  .view-panel-body {
-    display: flex;
-    gap: 2ch;
-    width: 100%;
-    min-height: 12rem;
-  }
-  .pane-container {
-    display: flex;
-    height: 100%;
-    width: 100%;
-    min-height: 10lh;
-    flex-direction: row;
-  }
-  .view-pane {
-    flex: 1;
-    overflow-y: auto;
-    padding: 1ch;
-    background: var(--background1);
-    min-height: 10lh;
-    height: 100%;
-  }
-  .view-pane[data-focused='true'] {
-    background: var(--background2);
-  }
-  .view-pane[data-focused='true'] pre {
-    background: var(--background2);
-    color: var(--foreground0);
-  }
+    .data-container {
+        height: 100%;
+        width: 100%;
+    }
+
+    .panel {
+        height: 100%;
+    }
+
+    .view-panel-body {
+        display: flex;
+        gap: 2ch;
+        width: 100%;
+        min-height: 12rem;
+    }
+
+    .pane-container {
+        display: flex;
+        height: 100%;
+        width: 100%;
+        min-height: 10lh;
+        flex-direction: row;
+    }
+
+    .view-pane {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1ch;
+        background: var(--background1);
+        min-height: 10lh;
+        height: 100%;
+    }
+
+    .view-pane[data-focused='true'] {
+        background: var(--background2);
+    }
+
+    .view-pane[data-focused='true'] pre {
+        background: var(--background2);
+        color: var(--foreground0);
+    }
 
 
-  .view-pane-label {
-    margin: 0 0 1ch;
-    color: var(--foreground0);
-  }
-  
-  .view-panel-footer {
-    margin-top: 1ch;
-  }
+    .view-pane-label {
+        margin: 0 0 1ch;
+        color: var(--foreground0);
+    }
 
-  #view-select {
-    size-: full;
-    --dialog-offset-x: 2ch;
-    --dialog-offset-y: 1lh;
-  }
+    .view-panel-footer {
+        margin-top: 1ch;
+    }
 
-  .tree-list {
-  font-family: ui-monospace, monospace;
-  margin: 0;
-  white-space: pre;
-  user-select: none; 
-  }
-  .tree-root {
-    color: var(--foreground3);
-  }
-  .tree-row {
-    cursor: pointer;
-  }
-  .tree-row[data-active='true'] {
-    background: var(--background3);
-  }
+    #view-select {
+        size-: full;
+        --dialog-offset-x: 2ch;
+        --dialog-offset-y: 1lh;
+    }
+
+    .tree-list {
+        font-family: ui-monospace, monospace;
+        margin: 0;
+        white-space: pre;
+        user-select: none;
+    }
+
+    .tree-root {
+        color: var(--foreground3);
+    }
+
+    .tree-row {
+        cursor: pointer;
+    }
+
+    .tree-row[data-active='true'] {
+        background: var(--background3);
+    }
 }

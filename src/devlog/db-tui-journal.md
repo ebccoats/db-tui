@@ -195,6 +195,16 @@ OK I got it to the point where now you can do the basics of the view panel and s
 
 Slowly working through the view thing...
 
+
+## Day 7 (a couple weeks later?)
+
+The first thing I want to fix today is that the ID of a row should be pulled and kept with the row even if it is not displayed. 
+
+Also I found out that LazySQL basically does the same thing I'm trying to build... so I had a few days of "what am I even doing?" or like, "why am I building this, if it already exists?" I guess the answer is because I will understand how mine works and I will be learning React better as I go. Mine will be more straightforward for me to extend when I want to add features. 
+
+Ok, I fixed that. It was simple, and I would have not made the mistake if I understood how it worked. Cursor had me do it a dumb way, only pulling in visible columns in tableUtils.ts. 
+
+
 #### Stuff to look up:
 - useEffect, useRef, useState
 - jsx basics & constraints
