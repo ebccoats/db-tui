@@ -204,6 +204,28 @@ Also I found out that LazySQL basically does the same thing I'm trying to build.
 
 Ok, I fixed that. It was simple, and I would have not made the mistake if I understood how it worked. Cursor had me do it a dumb way, only pulling in visible columns in tableUtils.ts. 
 
+The things Cursor is saying I should fix today:
+- ✅ Keep primaryKey on rows when columns are hidden
+- ✅ reopen view restores visibleColumns
+- add gg/G and / to View panel
+- add sort badges 1 & 2 and client-side sort to View panel
+- keymap cleanup, fix tree-list, update instructions
+
+My list of stuff I want to get done today: 
+- Change exit edit/commit edit to Esc instead of Enter; make an 'undo' and 'redo' feature mapped to u & ctrl r (like in vim)
+
+
+Also what I am doing (which is kind of annoying and slow) is switching from VSCode over to neovim. I set it up a week or so ago and then got sidetracked by trying a different keyboard layout so of course now I can't remember most of the stuff related to what I did. So keeping a list of what's annoying:
+
+### Neovim annoying workflow 
+- Jumping back to previous file
+- Forgot how to navigate when I have the mini filesearcher (MiniPick? MiniFiles?) open.
+- making a checkmark is annoying and could be a macro or kept in a register or something
+
+
+### Neovim handy workflow
+- marked spots and jumping around with `ma` and tick a
+
 
 #### Stuff to look up:
 - useEffect, useRef, useState

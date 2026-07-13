@@ -8,6 +8,7 @@ export type ViewPanelProps = {
     tableName: string | null
     columns: ColumnMeta[]
     loading?: boolean
+    initialSelection?: string[] | null
     error?: string | null
     enabled?: boolean // panel is open
     onConfirm: (visibleColumns: string[]) => void
@@ -19,6 +20,7 @@ export function ViewPanel({
     tableName,
     columns,
     loading,
+    initialSelection,
     error,
     enabled = true,
     onConfirm,
@@ -95,9 +97,10 @@ export function ViewPanel({
     }, [panelEnabled, focusedPane, selectedNames.length, selectedNav.selectedIndex])
   
     useEffect(() => {
-        setSelectedNames([])
+        if (!enabled) return
+        setSelectedNames(initialSelection ?? [])
         setFocusedPane('available')
-    }, [columns])
+    }, [enabled, tableName, initialSelection])
 
     function handleOk() {
         if (selectedNames.length === 0) return

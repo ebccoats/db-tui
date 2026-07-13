@@ -275,6 +275,7 @@ export default function App() {
           loading={viewColumnsLoading}
           error={viewColumnsError}
           enabled={openPanel === 'view-select'}
+          initialSelection={visibleColumns}
           onConfirm={(columns) => {
             setVisibleColumns(columns)
             closePanel()
