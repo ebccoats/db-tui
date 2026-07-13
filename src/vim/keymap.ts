@@ -24,6 +24,7 @@ export const tableInsertKeymap: KeyMap = {
 export const listKeymap: KeyMap = {
     ...bind(['j', 'ArrowDown'], { type: 'list-down' }),
     ...bind(['k', 'ArrowUp'], { type: 'list-up' }),
+    'G': { type: 'list-bottom' },
     Enter: { type: 'list-select' },
 }
 

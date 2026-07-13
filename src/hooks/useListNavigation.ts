@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { attachKeymap } from '../vim/attachKeymap'
 import { listKeymap } from '../vim/keymap'
 import type { VimAction } from '../vim/types'
@@ -28,6 +28,16 @@ export function useListNavigation({
 }: UseListNavigationOptions) {
     const [selectedIndex, setSelectedIndex] = useState(0)
 
+    const pendingGRef = useRef(false)
+    const pendingGTimerRef = useRef<number | null>(null)
+
+    function clearPendingG() {
+        pendingGRef.current = false
+        if (pendingGTimerRef.current !== null) {
+            window.clearTimeout(pendingGTimerRef.current)
+            pendingGTimerRef.current = null
+        }
+    }
 
     useEffect(() => {
         setSelectedIndex(0)
@@ -44,6 +54,12 @@ export function useListNavigation({
                 case 'list-up':
                     setSelectedIndex((i) => Math.max(0, i - 1))
                     break
+                case 'list-top':
+                    setSelectedIndex(0)
+                    break
+                case 'list-bottom':
+                    setSelectedIndex(itemCount === 0 ? 0 : itemCount - 1)
+                    break
                 case 'list-select':
                     if (isItemSelectable(selectedIndex)) {
                         onConfirm(selectedIndex)
@@ -52,12 +68,39 @@ export function useListNavigation({
             }
         }
 
-        return attachKeymap(
+        function onKeyDown(event: KeyboardEvent) {
+            if (isTypingInFormControl(event)) return
+
+            if (event.key === 'g') {
+                event.preventDefault()
+
+                if (pendingGRef.current) {
+                    clearPendingG()
+                    setSelectedIndex(0)
+                    return
+                }
+
+                pendingGRef.current = true
+                pendingGTimerRef.current = window.setTimeout(() => {
+                    clearPendingG()
+                }, 200)
+            }
+        }
+
+
+        document.addEventListener('keydown', onKeyDown, true)
+        const detachKeymap = attachKeymap(
             document,
             listKeymap,
             (action) => dispatchAction(action),
             { shouldIgnore: isTypingInFormControl },
         )
+
+        return () => {
+            document.removeEventListener('keydown', onKeyDown, true)
+            detachKeymap()
+            clearPendingG()
+        }
     }, [enabled, itemCount, onConfirm, selectedIndex, isItemSelectable])
 
     return { selectedIndex, setSelectedIndex }

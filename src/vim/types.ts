@@ -8,3 +8,5 @@ export type VimAction =
     | { type: 'list-up' }
     | { type: 'list-down' }
     | { type: 'list-select' }
+    | { type: 'list-top' }
+    | { type: 'list-bottom' }

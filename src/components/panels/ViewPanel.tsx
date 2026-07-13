@@ -28,10 +28,24 @@ export function ViewPanel({
     const [focusedPane, setFocusedPane] = useState<FocusedPane>('available')
     const [selectedNames, setSelectedNames] = useState<string[]>([])
 
+    const [filterQuery, setFilterQuery] = useState('')
+    const [isFilterMode, setIsFilterMode] = useState(false)
+
     const availableColumns = columns;
     const selectedColumns = selectedNames
         .map((name) => columns.find((col) => col.name === name))
         .filter((col): col is ColumnMeta => col !== undefined)
+
+    const q = filterQuery.toLowerCase()
+    const filteredAvailable = 
+        focusedPane === 'available' && q
+        ? availableColumns.filter((col) => col.name.toLowerCase().includes(q))
+        : availableColumns
+
+    const filteredSelected = 
+        focusedPane === 'selected' && q
+        ? selectedColumns.filter((col) => col.name.toLowerCase().includes(q))
+        : selectedColumns 
 
     function toggleColumn(name: string) {
         setSelectedNames((prev) => 
@@ -48,18 +62,19 @@ export function ViewPanel({
     const panelEnabled = enabled && !loading && !error && columns.length > 0
 
     const availableNav = useListNavigation({
-        itemCount: availableColumns.length,
-        enabled: panelEnabled && focusedPane === 'available',
+        itemCount: filteredAvailable.length,
+        enabled: panelEnabled && focusedPane === 'available' && !isFilterMode,
         onConfirm: (index) => {
-            toggleColumn(availableColumns[index].name)
+            toggleColumn(filteredAvailable[index].name)
         },
     })
 
     const selectedNav = useListNavigation({
-        itemCount: selectedColumns.length,
-        enabled: panelEnabled && focusedPane === 'selected',
+        itemCount: filteredSelected.length,
+        enabled: panelEnabled && focusedPane === 'selected' && !isFilterMode,
         onConfirm: (index) => {
-            removeColumnAt(index)
+            const name = filteredSelected[index].name
+            setSelectedNames((prev) => prev.filter((n) => n !== name))
         },
     })
 
@@ -70,6 +85,37 @@ export function ViewPanel({
             if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
                 return
             } 
+
+            if (isFilterMode) {
+                if (event.key === 'Escape') {
+                    event.preventDefault()
+                    event.stopPropagation() // stop panel from closing
+                    setIsFilterMode(false)
+                    return
+                }
+                if (event.key === 'Backspace') {
+                    event.preventDefault()
+                    setFilterQuery((q) => q.slice(0, -1))
+                    return
+                }
+                if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                    event.preventDefault()
+                    setFilterQuery((q) => q + event.key)
+                }
+                return
+            }
+
+            if (event.key === 'Escape' && filterQuery) {
+                event.preventDefault()
+                event.stopPropagation()
+                setFilterQuery('')
+                return
+            }
+            if (event.key === '/') {
+                event.preventDefault()
+                setIsFilterMode(true)
+                return
+            }
 
             if (event.key === 'h') {
                 event.preventDefault()
@@ -94,12 +140,14 @@ export function ViewPanel({
 
         document.addEventListener('keydown', onKeyDown, true)
         return () => document.removeEventListener('keydown', onKeyDown, true)
-    }, [panelEnabled, focusedPane, selectedNames.length, selectedNav.selectedIndex])
+    }, [panelEnabled, focusedPane, isFilterMode, selectedNames.length, selectedNav.selectedIndex])
   
     useEffect(() => {
         if (!enabled) return
         setSelectedNames(initialSelection ?? [])
         setFocusedPane('available')
+        setFilterQuery('')
+        setIsFilterMode(false)
     }, [enabled, tableName, initialSelection])
 
     function handleOk() {
@@ -165,7 +213,7 @@ export function ViewPanel({
                     ) : (
                         <TreeList 
                             rootLabel=""
-                            items={selectedColumns}
+                            items={filteredSelected}
                             getKey={(col) => col.name}
                             getLabel={(col) => col.name}
                             onSelect={(col) => removeColumnAt(selectedNames.indexOf(col.name))}
@@ -181,7 +229,7 @@ export function ViewPanel({
                     <p className="view-pane-label">available columns in [{tableName}]</p>
                     <TreeList
                         rootLabel=""
-                        items={availableColumns}
+                        items={filteredAvailable}
                         getKey={(col) => col.name}
                         getLabel={(col) => 
                             selectedNames.includes(col.name) ? `${col.name} ✓` : col.name
@@ -193,6 +241,7 @@ export function ViewPanel({
             </div>
         </div>
         <div className="view-panel-footer">
+            <span>{filterQuery || isFilterMode ? `/${filterQuery}` : null}</span>
             <button 
                 type="button" 
                 {...{ 'size': 'small' }} 
