@@ -9,9 +9,15 @@ export type ViewPanelProps = {
     columns: ColumnMeta[]
     loading?: boolean
     initialSelection?: string[] | null
+    initialPrimarySort?: string | null
+    initialSecondarySort?: string | null
     error?: string | null
     enabled?: boolean // panel is open
-    onConfirm: (visibleColumns: string[]) => void
+    onConfirm: (result: {
+        visibleColumns: string[]
+        primarySort: string | null
+        secondarySort: string | null
+    }) => void
 }
 
 type FocusedPane = 'selected' | 'available'
@@ -21,6 +27,8 @@ export function ViewPanel({
     columns,
     loading,
     initialSelection,
+    initialPrimarySort,
+    initialSecondarySort,
     error,
     enabled = true,
     onConfirm,
@@ -30,6 +38,9 @@ export function ViewPanel({
 
     const [filterQuery, setFilterQuery] = useState('')
     const [isFilterMode, setIsFilterMode] = useState(false)
+
+    const [primarySort, setPrimarySort] = useState<string | null>(null)
+    const [secondarySort, setSecondarySort] = useState<string | null>(null)
 
     const availableColumns = columns;
     const selectedColumns = selectedNames
@@ -136,6 +147,19 @@ export function ViewPanel({
                 event.preventDefault()
                 handleMoveDown()
             }
+
+            const highlighted = filteredSelected[selectedNav.selectedIndex]
+            if (!highlighted) return
+
+            if (event.key === '1') {
+                event.preventDefault()
+                togglePrimarySort(highlighted.name)
+            }
+            if (event.key === '2') {
+                event.preventDefault()
+                toggleSecondarySort(highlighted.name)
+            }
+
         }
 
         document.addEventListener('keydown', onKeyDown, true)
@@ -148,11 +172,17 @@ export function ViewPanel({
         setFocusedPane('available')
         setFilterQuery('')
         setIsFilterMode(false)
-    }, [enabled, tableName, initialSelection])
+        setPrimarySort(initialPrimarySort ?? null)
+        setSecondarySort(initialSecondarySort ?? null)
+    }, [enabled, tableName, initialSelection, initialPrimarySort, initialSecondarySort])
 
     function handleOk() {
         if (selectedNames.length === 0) return
-        onConfirm(selectedNames)
+        onConfirm({
+            visibleColumns: selectedNames,
+            primarySort,
+            secondarySort,
+        })
     }
 
     function moveColumnUp(index: number) {
@@ -187,6 +217,16 @@ export function ViewPanel({
         selectedNav.setSelectedIndex(index + 1)
     }
 
+    function togglePrimarySort(name: string) {
+        setPrimarySort((prev) => (prev === name ? null : name))
+        setSecondarySort((prev) => (prev === name ? null : prev))
+    }
+
+    function toggleSecondarySort(name: string) {
+        setSecondarySort((prev) => (prev === name ? null : name))
+        setPrimarySort((prev) => (prev === name ? null : prev))
+    }
+
     if (!tableName) {
         return <p>Select a table first.</p>
     }
@@ -215,7 +255,12 @@ export function ViewPanel({
                             rootLabel=""
                             items={filteredSelected}
                             getKey={(col) => col.name}
-                            getLabel={(col) => col.name}
+                            getLabel={(col) => {
+                                let label = col.name
+                                if (col.name === primarySort) label += ' [1 order]'
+                                if (col.name === secondarySort) label += ' [2 order]'
+                                return label
+                            }}
                             onSelect={(col) => removeColumnAt(selectedNames.indexOf(col.name))}
                             selectedIndex={selectedNav.selectedIndex}
                         />

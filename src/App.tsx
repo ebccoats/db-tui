@@ -10,7 +10,7 @@ import { useGlobalKeymap } from './hooks/useGlobalKeymap'
 import { useTableNavigation } from './hooks/vimTableNavigator'
 import { DataTable } from './components/data/DataTable'
 import { getPrimaryKeyValues } from './rowUtils'
-import { applyVisibleColumns } from './tableUtils'
+import { applyVisibleColumns, sortRows } from './tableUtils'
 
 export type PanelId = 
   | 'database-select' 
@@ -36,6 +36,8 @@ export default function App() {
   const [viewColumns, setViewColumns] = useState<ColumnMeta[]>([])
   const [viewColumnsLoading, setViewColumnsLoading] = useState(false)
   const [viewColumnsError, setViewColumnsError] = useState<string | null>(null)
+  const [primarySort, setPrimarySort] = useState<string | null>(null)
+  const [secondarySort, setSecondarySort] = useState<string | null>(null)
 
   const [visibleColumns, setVisibleColumns] = useState<string[] | null>(null)
 
@@ -128,12 +130,16 @@ export default function App() {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
       })
-      .then((data: TableResult) => 
-        setTableData(applyVisibleColumns(data, visibleColumns))
-      )
+      .then((data:TableResult) => {
+          const visible = applyVisibleColumns(data, visibleColumns)
+          setTableData({
+              ...visible,
+              rows: sortRows(visible.rows, primarySort, secondarySort),
+          })
+      })
       .catch((err) => setTableDataError(String(err)))
       .finally(() => setTableDataLoading(false))
-  }, [selectedConnection, selectedTable, visibleColumns])
+  }, [selectedConnection, selectedTable, visibleColumns, primarySort, secondarySort])
 
   function openPanelById(id: PanelId) {
     setOpenPanel(id)
@@ -256,6 +262,8 @@ export default function App() {
             setSelectedTable(table)
             setVisibleColumns(null)
             setTableData(null)
+            setPrimarySort(null)
+            setSecondarySort(null)
             setOpenPanel('view-select')
           }}
         />
@@ -276,8 +284,12 @@ export default function App() {
           error={viewColumnsError}
           enabled={openPanel === 'view-select'}
           initialSelection={visibleColumns}
-          onConfirm={(columns) => {
-            setVisibleColumns(columns)
+          initialPrimarySort={primarySort}
+          initialSecondarySort={secondarySort}
+          onConfirm={({ visibleColumns, primarySort, secondarySort}) => {
+            setVisibleColumns(visibleColumns)
+            setPrimarySort(primarySort)
+            setSecondarySort(secondarySort)
             closePanel()
           }}
         />

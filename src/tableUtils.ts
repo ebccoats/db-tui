@@ -20,3 +20,28 @@ export function applyVisibleColumns(
         rows,
     }
 }
+
+export function sortRows(
+    rows: Row[],
+    primarySort: string | null,
+    secondarySort: string | null,
+): Row[] {
+    if (!primarySort && !secondarySort) return rows
+
+    return [...rows].sort((rowA, rowB) => {
+        const sortColumns = [primarySort, secondarySort].filter(Boolean) as string[]
+        for (const columnName of sortColumns) {
+            const valueA = rowA[columnName]
+            const valueB = rowB[columnName]
+
+            if (valueA === valueB) continue
+            if (valueA === null) return 1
+            if (valueB === null) return -1
+            if (typeof valueA === 'number' && typeof valueB === 'number'){
+                return valueA - valueB
+            }
+            return String(valueA).localeCompare(String(valueB))
+        }
+        return 0
+    })
+}
