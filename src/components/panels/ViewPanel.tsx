@@ -1,6 +1,7 @@
 import type { ColumnMeta } from '../../types'
 import { TreeList } from '../shared/TreeList'
 import { useListNavigation } from '../../hooks/useListNavigation'
+import { useViewPanelKeymap } from '../../hooks/useViewPanelKeymap'
 import { useState, useEffect } from 'react'
 
 
@@ -89,11 +90,56 @@ export function ViewPanel({
         },
     })
 
+    function handleMoveUp() {
+        const index = selectedNav.selectedIndex
+        if (index <= 0) return
+        moveColumnUp(index)
+        selectedNav.setSelectedIndex(index - 1)
+    }
+
+    function handleMoveDown() {
+        const index = selectedNav.selectedIndex
+        if (index >= selectedNames.length - 1) return
+        moveColumnDown(index)
+        selectedNav.setSelectedIndex(index + 1)
+    }
+
+    function togglePrimarySort(name: string) {
+        setPrimarySort((prev) => (prev === name ? null : name))
+        setSecondarySort((prev) => (prev === name ? null : prev))
+    }
+
+    function toggleSecondarySort(name: string) {
+        setSecondarySort((prev) => (prev === name ? null : name))
+        setPrimarySort((prev) => (prev === name ? null : prev))
+    }
+
+    useViewPanelKeymap({
+        enabled: panelEnabled && !isFilterMode,
+        focusedPane,
+        onFocusSelected: () => setFocusedPane('selected'),
+        onFocusAvailable: () => setFocusedPane('available'),
+        onActivateSearch: () => setIsFilterMode(true),
+        onSwapUp: handleMoveUp,
+        onSwapDown: handleMoveDown,
+        onOrderPrimary: () => {
+            const col = filteredSelected[selectedNav.selectedIndex]
+            if (col) togglePrimarySort(col.name)
+        },
+        onOrderSecondary: () => {
+            const col = filteredSelected[selectedNav.selectedIndex]
+            if (col) toggleSecondarySort(col.name)
+        },
+    })
+
     useEffect(() => {
         if (!panelEnabled) return
 
         function onKeyDown(event: KeyboardEvent) {
-            if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+            if (
+                event.target instanceof HTMLInputElement || 
+                event.target instanceof HTMLTextAreaElement
+            ) {
                 return
             } 
 
@@ -121,43 +167,6 @@ export function ViewPanel({
                 event.stopPropagation()
                 setFilterQuery('')
                 return
-            }
-            if (event.key === '/') {
-                event.preventDefault()
-                setIsFilterMode(true)
-                return
-            }
-
-            if (event.key === 'h') {
-                event.preventDefault()
-                setFocusedPane('selected')
-            }
-            if (event.key === 'l') {
-                event.preventDefault()
-                setFocusedPane('available')
-            }
-            
-            if (focusedPane !== 'selected') return
-
-            if (event.key === '<') {
-                event.preventDefault()
-                handleMoveUp()
-            }
-            if (event.key === '>') {
-                event.preventDefault()
-                handleMoveDown()
-            }
-
-            const highlighted = filteredSelected[selectedNav.selectedIndex]
-            if (!highlighted) return
-
-            if (event.key === '1') {
-                event.preventDefault()
-                togglePrimarySort(highlighted.name)
-            }
-            if (event.key === '2') {
-                event.preventDefault()
-                toggleSecondarySort(highlighted.name)
             }
 
         }
@@ -203,30 +212,6 @@ export function ViewPanel({
         })
     }
 
-    function handleMoveUp() {
-        const index = selectedNav.selectedIndex
-        if (index <= 0) return
-        moveColumnUp(index)
-        selectedNav.setSelectedIndex(index - 1)
-    }
-
-    function handleMoveDown() {
-        const index = selectedNav.selectedIndex
-        if (index >= selectedNames.length - 1) return
-        moveColumnDown(index)
-        selectedNav.setSelectedIndex(index + 1)
-    }
-
-    function togglePrimarySort(name: string) {
-        setPrimarySort((prev) => (prev === name ? null : name))
-        setSecondarySort((prev) => (prev === name ? null : prev))
-    }
-
-    function toggleSecondarySort(name: string) {
-        setSecondarySort((prev) => (prev === name ? null : name))
-        setPrimarySort((prev) => (prev === name ? null : prev))
-    }
-
     if (!tableName) {
         return <p>Select a table first.</p>
     }
@@ -238,7 +223,7 @@ export function ViewPanel({
     return (
         <>
         <p>
-            Choose columns to appear. j/k move, enter add/remove, h left pane, l right pane, &lt; &gt; reorder in left pane
+            Choose columns to appear. j/k move, G/gg bottom/top of list, enter add/remove, h/l focus selected/available, &lt;/&gt; reorder item up/down in selected. / filter, Esc to navigate filtered list, Esc again to clear filter. 1/2 primary/secondary sort in selected. 
         </p>
 
         <div className="view-panel-body">

@@ -20,7 +20,7 @@ export function TreeList<T>({
     selectedIndex,
 }: TreeListProps<T>) {
     return (
-        <pre className="tree-List">
+        <pre className="tree-list">
             <div className="tree-root">{rootLabel}</div>
             {items.map((item, index) => (
                 <div
