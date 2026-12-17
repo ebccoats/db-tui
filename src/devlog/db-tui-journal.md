@@ -211,6 +211,7 @@ The things Cursor is saying I should fix today:
 - add sort badges 1 & 2 and client-side sort to View panel
 - keymap cleanup, fix tree-list, update instructions
 
+
 My list of stuff I want to get done today: 
 - Change exit edit/commit edit to Esc instead of Enter; make an 'undo' and 'redo' feature mapped to u & ctrl r (like in vim)
 
@@ -218,13 +219,16 @@ My list of stuff I want to get done today:
 Also what I am doing (which is kind of annoying and slow) is switching from VSCode over to neovim. I set it up a week or so ago and then got sidetracked by trying a different keyboard layout so of course now I can't remember most of the stuff related to what I did. So keeping a list of what's annoying:
 
 ### Neovim annoying workflow 
-- Jumping back to previous file
+- Jumping back to previous file (ctrl + o but there must be a better way)
 - Forgot how to navigate when I have the mini filesearcher (MiniPick? MiniFiles?) open.
 - making a checkmark is annoying and could be a macro or kept in a register or something
+- forgot how to look at error notifications, all I can see is red E
+- forgot how to jump to definition or how to search for files that have a word in it
 
 
 ### Neovim handy workflow
 - marked spots and jumping around with `ma` and tick a
+- ctrl + o to jump back to previous files
 
 
 #### Stuff to look up:
@@ -236,7 +240,29 @@ Also what I am doing (which is kind of annoying and slow) is switching from VSCo
 - what is the ({},[stuff in here]) thing doing?
 
 
-
+# CURRENT VISION
+- Functionality
+    - SQL queries pane
+    - pane view:
+        - OK button should map to consistent keypress
+        - view pane: 
+            - saveable and selectable view setups (ordered lists of colunn with primary and secondary sort indicated and what table it is for.)
+    - table data:
+        - interaction: 
+            - o to add new row to table data (should write to database, you have to fill it out before it saves though; should not be able to fill out any procedurally filled entries)
+            - make boolean fields show 'true' & 'false' as text, translate back into boolean; if text entered is not 'true' or 'false', popup should ask whether user meant true or false. 't' and 'f' also acceptable. 
+            - Enter creates linebreak in text entry field in table view instead of committing.
+            - u (undo) and ctrl + r (redo) work from 'normal' mode of table edit only.
+            - register system (y/p copies/pastes into default register but at least 3 others can be used like in vim)
+        - guardrails:
+            - make primary keys not editable even if displayed in table data view
+    - after selecting a database it should be possible to run a sql query (like a join etc) that will then take the result to the view pane.
+        - if there is a join, column header backgrounds should be color coded according to which table they are from (which they will be written to). So if two tables in database have a column called "name", both can be displayed and can be written back to their correct table.
+    - saveable & selectable SQL queries (save to local yaml file, there can be a default view and other views )
+- Layout
+    - OK button should align right in View pane, filter should be right under the selected/available panes.
+    - hints/instructions organized into columns in the top of panes
+    - view pane should be a height that feels right for how many columns there are (and to make it not super pleasant to create huge selected lists
 
 
 # Running list
@@ -244,7 +270,6 @@ Some commands I want for the table interaction eventually:
 
 - toggle fold, to fold/hide column: za
 - move column earlier or later in layout: :m +1 / :m -1 
-- Make sure that the saved databases are OPTIONAL and won't crash the app if they are not online.
 
 # Notes on the story of the devlog/for editing
 
